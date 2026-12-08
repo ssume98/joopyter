@@ -1,0 +1,53 @@
+package shop.joopyter.blog.profile;
+
+import org.springframework.boot.context.properties.ConfigurationProperties;
+
+import java.util.List;
+
+/**
+ * 메인 페이지에 보여줄 소개 정보. profile.yml 의 site.* 값이 들어옵니다.
+ */
+@ConfigurationProperties(prefix = "site")
+public record SiteProfile(
+        String name,
+        String headline,
+        String intro,
+        String email,
+        String githubUsername,
+        List<StackGroup> stacks,
+        List<Project> projects
+) {
+
+    public SiteProfile {
+        stacks = stacks == null ? List.of() : List.copyOf(stacks);
+        projects = projects == null ? List.of() : List.copyOf(projects);
+    }
+
+    public boolean hasEmail() {
+        return email != null && !email.isBlank();
+    }
+
+    public boolean hasGithub() {
+        return githubUsername != null && !githubUsername.isBlank();
+    }
+
+    public String githubUrl() {
+        return hasGithub() ? "https://github.com/" + githubUsername : null;
+    }
+
+    public record StackGroup(String category, List<String> items) {
+        public StackGroup {
+            items = items == null ? List.of() : List.copyOf(items);
+        }
+    }
+
+    public record Project(String name, String period, String summary, List<String> tech, String url) {
+        public Project {
+            tech = tech == null ? List.of() : List.copyOf(tech);
+        }
+
+        public boolean hasUrl() {
+            return url != null && !url.isBlank();
+        }
+    }
+}

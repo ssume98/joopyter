@@ -1,0 +1,181 @@
+/* ───────── 색상 (라이트 / 다크 모드) ───────── */
+:root {
+    --bg: #ffffff;
+    --text: #191f28;
+    --text-sub: #4e5968;
+    --muted: #8b95a1;
+    --line: #e5e8eb;
+    --card: #f9fafb;
+    --accent: #3182f6;
+    --tag-bg: #f2f4f6;
+}
+
+@media (prefers-color-scheme: dark) {
+    :root {
+        --bg: #17171c;
+        --text: #f2f4f6;
+        --text-sub: #c3c8cf;
+        --muted: #8b95a1;
+        --line: #2c2c35;
+        --card: #1f1f26;
+        --accent: #5c9dff;
+        --tag-bg: #2c2c35;
+    }
+}
+
+/* ───────── 기본 ───────── */
+*, *::before, *::after { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; scroll-padding-top: 72px; }
+
+body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo",
+                 "Malgun Gothic", sans-serif;
+    font-size: 16px;
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+    word-break: keep-all;
+}
+
+a { color: inherit; text-decoration: none; }
+a:hover { color: var(--accent); }
+
+ul { list-style: none; margin: 0; padding: 0; }
+
+.container {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+.muted { color: var(--muted); font-size: 0.9rem; }
+
+/* ───────── 헤더 ───────── */
+.site-header {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background: color-mix(in srgb, var(--bg) 85%, transparent);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--line);
+}
+
+.header-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 56px;
+}
+
+.logo { font-weight: 800; font-size: 1.1rem; letter-spacing: -0.02em; }
+
+.nav { display: flex; gap: 20px; font-size: 0.95rem; color: var(--text-sub); }
+
+/* ───────── 소개 ───────── */
+.hero { padding: 96px 0 72px; }
+
+.eyebrow {
+    margin: 0 0 12px;
+    color: var(--accent);
+    font-weight: 600;
+}
+
+.hero-title {
+    margin: 0;
+    font-size: clamp(2rem, 6vw, 2.75rem);
+    line-height: 1.3;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+}
+
+.hero-intro {
+    margin: 24px 0 0;
+    max-width: 560px;
+    color: var(--text-sub);
+    font-size: 1.05rem;
+}
+
+.links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 32px; }
+
+.link-button {
+    padding: 8px 16px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    font-size: 0.95rem;
+    font-weight: 500;
+    transition: border-color 0.15s, color 0.15s;
+}
+.link-button:hover { border-color: var(--accent); }
+
+/* ───────── 섹션 공통 ───────── */
+.section { padding: 48px 0; border-top: 1px solid var(--line); }
+
+.section-title {
+    margin: 0 0 28px;
+    font-size: 1.35rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+}
+
+/* ───────── 기술 스택 ───────── */
+.stack-list { margin: 0; display: grid; gap: 14px; }
+
+.stack-row { display: grid; grid-template-columns: 110px 1fr; align-items: baseline; gap: 12px; }
+
+.stack-row dt { color: var(--muted); font-size: 0.9rem; font-weight: 600; }
+
+.stack-row dd { margin: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+
+.tag {
+    display: inline-block;
+    padding: 2px 10px;
+    border-radius: 6px;
+    background: var(--tag-bg);
+    color: var(--text-sub);
+    font-size: 0.85rem;
+    font-weight: 500;
+}
+
+.tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+
+/* ───────── 프로젝트 ───────── */
+.project-list { display: grid; gap: 36px; }
+
+.project-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+
+.project-name { margin: 0; font-size: 1.15rem; font-weight: 700; }
+
+.project-summary { margin: 8px 0 0; color: var(--text-sub); }
+
+/* ───────── GitHub ───────── */
+.repo-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 12px;
+}
+
+.repo {
+    padding: 16px 18px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: var(--card);
+}
+
+.repo-name { font-weight: 700; word-break: break-all; }
+
+.repo-desc { margin: 6px 0 10px; color: var(--text-sub); font-size: 0.92rem; }
+
+.repo-meta { margin: 0; display: flex; flex-wrap: wrap; gap: 12px; font-size: 0.82rem; }
+
+/* ───────── 푸터 ───────── */
+.site-footer { padding: 40px 0 56px; border-top: 1px solid var(--line); }
+
+/* ───────── 모바일 ───────── */
+@media (max-width: 560px) {
+    .hero { padding: 64px 0 48px; }
+    .stack-row { grid-template-columns: 1fr; gap: 6px; }
+    .nav { gap: 14px; }
+}

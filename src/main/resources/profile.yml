@@ -1,0 +1,35 @@
+# ─────────────────────────────────────────────────────────────
+# 메인 페이지에 보이는 내 소개 정보입니다.
+# 이 파일만 고치면 화면 내용이 바뀝니다. (TODO 표시된 곳을 채워 주세요)
+# 나중에 관리자 화면을 만들면 프로젝트 목록은 DB로 옮길 예정입니다.
+# ─────────────────────────────────────────────────────────────
+site:
+  name: "TODO 이름"
+  headline: "백엔드 개발자"
+  intro: >-
+    TODO 한두 문장 소개. 예) Java와 Spring으로 안정적인 서버를 만드는 데 관심이 많습니다.
+    직접 만든 서비스를 배포하고 운영하며 배운 것을 기록합니다.
+  email: ""            # TODO 공개해도 되는 연락용 이메일 (비워두면 화면에 안 나옴)
+  github-username: ""  # TODO GitHub 아이디 (채우면 GitHub 링크와 최근 저장소가 표시됨)
+
+  stacks:
+    - category: "Language"
+      items: [ "Java" ]
+    - category: "Backend"
+      items: [ "Spring Boot", "Spring Data JPA", "Spring Security" ]
+    - category: "Database"
+      items: [ "MySQL" ]
+    - category: "DevOps"
+      items: [ "Docker", "AWS", "GitHub Actions" ]
+
+  projects:
+    - name: "joopyter.shop"
+      period: "2026.12 ~"
+      summary: "지금 보고 계신 이 사이트입니다. Spring Boot로 직접 만들고 AWS에 배포해 운영합니다."
+      tech: [ "Java 21", "Spring Boot 4", "MySQL", "Docker" ]
+      url: ""          # TODO 이 프로젝트의 GitHub 저장소 주소
+    - name: "TODO 프로젝트 이름"
+      period: "TODO 기간"
+      summary: "TODO 어떤 문제를 어떻게 해결했는지 한두 줄"
+      tech: [ "Java", "Spring Boot" ]
+      url: ""

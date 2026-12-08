@@ -2,6 +2,9 @@
 spring:
   application:
     name: blog
+  config:
+    # 메인 페이지 소개 내용은 profile.yml 에서 따로 관리합니다.
+    import: "classpath:profile.yml"
   profiles:
     # 프로필을 지정하지 않고 실행하면 local 로 동작합니다.
     # 운영 서버에서는 SPRING_PROFILES_ACTIVE=prod 로 실행합니다.
@@ -11,3 +14,7 @@ spring:
 
 server:
   port: 8080
+
+github:
+  # 선택 사항: GitHub API 호출 한도를 늘리고 싶을 때만 환경변수 GITHUB_TOKEN 으로 넣습니다.
+  token: ${GITHUB_TOKEN:}

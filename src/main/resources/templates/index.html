@@ -3,10 +3,107 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>joopyter.shop</title>
+    <title th:text="|${profile.name} · ${profile.headline}|">joopyter.shop</title>
+    <meta name="description" th:content="${profile.intro}">
+    <link rel="preconnect" href="https://cdn.jsdelivr.net">
+    <link rel="stylesheet"
+          href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+    <link rel="stylesheet" th:href="@{/css/main.css}">
 </head>
 <body>
-    <h1>joopyter.shop</h1>
-    <p>백엔드 개발자의 기술 블로그 (준비 중)</p>
+
+<header class="site-header">
+    <div class="container header-inner">
+        <a class="logo" th:href="@{/}">joopyter</a>
+        <nav class="nav">
+            <a href="#stack">Stack</a>
+            <a href="#projects">Projects</a>
+            <a href="#github" th:if="${profile.hasGithub()}">GitHub</a>
+        </nav>
+    </div>
+</header>
+
+<main class="container">
+
+    <!-- 소개 -->
+    <section class="hero">
+        <p class="eyebrow" th:text="${profile.headline}">백엔드 개발자</p>
+        <h1 class="hero-title">
+            안녕하세요,<br>
+            <span th:text="${profile.name}">이름</span>입니다.
+        </h1>
+        <p class="hero-intro" th:text="${profile.intro}">소개 문장</p>
+        <div class="links">
+            <a class="link-button" th:if="${profile.hasGithub()}" th:href="${profile.githubUrl()}"
+               target="_blank" rel="noopener">GitHub ↗</a>
+            <a class="link-button" th:if="${profile.hasEmail()}" th:href="|mailto:${profile.email}|"
+               th:text="${profile.email}">email</a>
+        </div>
+    </section>
+
+    <!-- 기술 스택 -->
+    <section id="stack" class="section" th:unless="${#lists.isEmpty(profile.stacks)}">
+        <h2 class="section-title">Tech Stack</h2>
+        <dl class="stack-list">
+            <div class="stack-row" th:each="group : ${profile.stacks}">
+                <dt th:text="${group.category}">Backend</dt>
+                <dd>
+                    <span class="tag" th:each="item : ${group.items}" th:text="${item}">Spring</span>
+                </dd>
+            </div>
+        </dl>
+    </section>
+
+    <!-- 대표 프로젝트 -->
+    <section id="projects" class="section" th:unless="${#lists.isEmpty(profile.projects)}">
+        <h2 class="section-title">Projects</h2>
+        <ul class="project-list">
+            <li class="project" th:each="project : ${profile.projects}">
+                <div class="project-head">
+                    <h3 class="project-name">
+                        <a th:if="${project.hasUrl()}" th:href="${project.url}" target="_blank" rel="noopener"
+                           th:text="${project.name}">프로젝트</a>
+                        <span th:unless="${project.hasUrl()}" th:text="${project.name}">프로젝트</span>
+                    </h3>
+                    <span class="muted" th:text="${project.period}">기간</span>
+                </div>
+                <p class="project-summary" th:text="${project.summary}">요약</p>
+                <div class="tags">
+                    <span class="tag" th:each="t : ${project.tech}" th:text="${t}">Java</span>
+                </div>
+            </li>
+        </ul>
+    </section>
+
+    <!-- GitHub 최근 저장소 (GitHub API) -->
+    <section id="github" class="section" th:if="${profile.hasGithub()}">
+        <h2 class="section-title">Recently on GitHub</h2>
+        <ul class="repo-grid" th:unless="${#lists.isEmpty(repos)}">
+            <li class="repo" th:each="repo : ${repos}">
+                <a class="repo-name" th:href="${repo.htmlUrl}" target="_blank" rel="noopener"
+                   th:text="${repo.name}">repo</a>
+                <p class="repo-desc" th:text="${repo.description} ?: '설명 없음'">설명</p>
+                <p class="repo-meta muted">
+                    <span th:if="${repo.language}" th:text="${repo.language}">Java</span>
+                    <span th:if="${repo.stars > 0}" th:text="|★ ${repo.stars}|">★ 0</span>
+                    <span th:if="${repo.pushedDate()}"
+                          th:text="|${#temporals.format(repo.pushedDate(), 'yyyy.MM.dd')} 업데이트|">날짜</span>
+                </p>
+            </li>
+        </ul>
+        <p class="muted" th:if="${#lists.isEmpty(repos)}">
+            지금은 GitHub 정보를 불러오지 못했어요.
+            <a th:href="${profile.githubUrl()}" target="_blank" rel="noopener">GitHub에서 보기 ↗</a>
+        </p>
+    </section>
+
+</main>
+
+<footer class="site-footer">
+    <div class="container muted">
+        © <span th:text="${#temporals.year(#temporals.createNow())}">2026</span> joopyter.shop
+    </div>
+</footer>
+
 </body>
 </html>
