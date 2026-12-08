@@ -1,0 +1,13 @@
+# 모든 환경 공통 설정
+spring:
+  application:
+    name: blog
+  profiles:
+    # 프로필을 지정하지 않고 실행하면 local 로 동작합니다.
+    # 운영 서버에서는 SPRING_PROFILES_ACTIVE=prod 로 실행합니다.
+    default: local
+  jpa:
+    open-in-view: false
+
+server:
+  port: 8080

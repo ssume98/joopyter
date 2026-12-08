@@ -1,0 +1,13 @@
+# 운영(배포) 설정
+# 비밀 값은 코드에 적지 않고 서버의 환경변수로 받습니다.
+spring:
+  datasource:
+    url: ${DB_URL}
+    username: ${DB_USERNAME}
+    password: ${DB_PASSWORD}
+  jpa:
+    hibernate:
+      # 운영에서는 테이블을 자동으로 바꾸지 않고, 엔티티와 맞는지 검사만 합니다.
+      ddl-auto: validate
+  thymeleaf:
+    cache: true
