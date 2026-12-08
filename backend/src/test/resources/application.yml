@@ -1,0 +1,17 @@
+# 테스트 설정: Docker 없이도 테스트가 돌도록 메모리 DB(H2)를 씁니다.
+spring:
+  application:
+    name: blog
+  config:
+    import: "classpath:profile.yml"
+  datasource:
+    url: jdbc:h2:mem:testdb;MODE=MySQL;DATABASE_TO_LOWER=TRUE
+    username: sa
+    password:
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: create-drop
+
+# 참고: spring.config.import 로 불러온 profile.yml 이 이 파일보다 우선합니다.
+# 테스트에서 site.* 값을 바꾸려면 @TestPropertySource 를 쓰세요.
