@@ -48,7 +48,7 @@ site:
 
   projects:
     - name: "Joopyter"
-      period: "2026.12 ~ · 개인"
+      period: "2026.12 ~ 진행 중 · 개인"
       summary: |-
         지금 보고 계신 이 사이트입니다.
         React 화면과 Spring Boot API를 나누어 둘 다 직접 설계·구현했습니다.
@@ -57,7 +57,7 @@ site:
       url: "https://github.com/ssume98/joopyter"
 
     - name: "돈워리 (DonWorry)"
-      period: "2026 · 신한DS 금융SW 아카데미 · 6인 팀장"
+      period: "2026.10 ~ 2026.11 · 신한DS 금융SW 아카데미 · 6인 팀장"
       summary: |-
         가맹점 사장님을 위한 금융 + AI 기반 결제 운영 B2B 플랫폼입니다.
         백엔드와 AI 서버를 연계한 케이스 생성 기능을 맡았습니다.
@@ -66,7 +66,7 @@ site:
       url: "https://github.com/team-sweethan/DonWorry"
 
     - name: "스윗한 케이크샵"
-      period: "2026 · 신한DS 금융SW 아카데미 · 6인 팀장"
+      period: "2026.07 ~ 2026.08 · 신한DS 금융SW 아카데미 · 6인 팀장"
       summary: |-
         온라인 케이크 쇼핑몰입니다.
         마이페이지, 장바구니, 보안, DB 설계를 담당했습니다.
@@ -75,7 +75,7 @@ site:
       url: "https://github.com/team-sweethan/cakeshop_refactoring"
 
     - name: "같이갈래?"
-      period: "2023 · 한국소프트웨어산업협회 · 4인 팀원"
+      period: "2023.10 ~ 2023.12 · 한국소프트웨어산업협회 · 4인 팀원"
       summary: |-
         여행 일정 공유와 동행 모집, SNS, 실시간 채팅을 제공하는 여행 커뮤니티 사이트입니다.
         전체 ERD와 DB 구조 설계, 관리자 기능을 담당했습니다.
