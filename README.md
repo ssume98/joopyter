@@ -1,6 +1,6 @@
 # joopyter.shop
 
-Java · Spring 백엔드 개발자의 포트폴리오 사이트입니다.
+Java · Spring · React 풀스택 개발자의 포트폴리오 사이트입니다.
 화면(React)과 API(Spring Boot)를 나누어 개발하고, 한 저장소에서 함께 관리합니다.
 
 ## 구조
