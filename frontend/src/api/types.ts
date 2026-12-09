@@ -13,18 +13,30 @@ export interface Project {
   url: string | null
 }
 
+export interface Credential {
+  name: string
+  issuer: string
+  date: string
+}
+
 export interface Profile {
   name: string
   headline: string
   intro: string
   email: string | null
   githubUrl: string | null
+  /** 소개 영역 오른쪽 이미지 (예: /images/profile.jpg). 없으면 null */
+  imageUrl: string | null
   stacks: StackGroup[]
   projects: Project[]
+  certifications: Credential[]
+  awards: Credential[]
 }
 
 export interface GitHubRepo {
   name: string
+  /** 소유자 포함 이름 (예: team-sweethan/DonWorry) */
+  fullName: string | null
   description: string | null
   language: string | null
   url: string

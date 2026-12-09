@@ -18,15 +18,42 @@ function formatDate(iso: string): string {
   return `${get('year')}.${get('month')}.${get('day')}`
 }
 
+/** GitHub 화면과 같은 언어 색 (자주 쓰는 것만) */
+const LANGUAGE_COLORS: Record<string, string> = {
+  Java: '#b07219',
+  TypeScript: '#3178c6',
+  JavaScript: '#f1e05a',
+  Python: '#3572a5',
+  Kotlin: '#a97bff',
+  HTML: '#e34c26',
+  CSS: '#663399',
+  'Jupyter Notebook': '#da5b0b',
+  C: '#555555',
+  'C++': '#f34b7d',
+  Shell: '#89e051',
+}
+
 function RepoCard({ repo }: { repo: GitHubRepo }) {
+  const owner = repo.fullName?.split('/')[0]
+
   return (
     <li className="repo">
+      {owner && <p className="repo-owner muted">{owner}</p>}
       <a className="repo-name" href={repo.url} target="_blank" rel="noopener noreferrer">
         {repo.name}
       </a>
       <p className="repo-desc">{repo.description ?? '설명 없음'}</p>
       <p className="repo-meta muted">
-        {repo.language && <span>{repo.language}</span>}
+        {repo.language && (
+          <span className="repo-lang">
+            <i
+              className="repo-lang-dot"
+              style={{ background: LANGUAGE_COLORS[repo.language] ?? 'var(--muted)' }}
+              aria-hidden="true"
+            />
+            {repo.language}
+          </span>
+        )}
         {repo.stars > 0 && <span>★ {repo.stars}</span>}
         {repo.pushedAt && <span>{formatDate(repo.pushedAt)} 업데이트</span>}
       </p>
@@ -42,7 +69,7 @@ export function GitHubSection({ githubUrl }: Props) {
 
   return (
     <section id="github" className="section">
-      <h2 className="section-title">Recently on GitHub</h2>
+      <h2 className="section-title">On GitHub</h2>
 
       {state.status === 'loading' && <p className="muted">불러오는 중…</p>}
 

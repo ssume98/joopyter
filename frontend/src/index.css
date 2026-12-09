@@ -7,7 +7,9 @@
   --line: #e5e8eb;
   --card: #f9fafb;
   --accent: #3182f6;
+  --accent-2: #845ef7; /* 그라데이션 보조색 (보라) */
   --tag-bg: #f2f4f6;
+  --shadow: 0 12px 32px rgba(25, 31, 40, 0.1);
 }
 
 @media (prefers-color-scheme: dark) {
@@ -19,7 +21,9 @@
     --line: #2c2c35;
     --card: #1f1f26;
     --accent: #5c9dff;
+    --accent-2: #a78bfa;
     --tag-bg: #2c2c35;
+    --shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
   }
 }
 
@@ -44,7 +48,22 @@ body {
   font-size: 16px;
   line-height: 1.7;
   -webkit-font-smoothing: antialiased;
+  /* 한글은 단어 중간에서 끊지 않고, 아주 긴 영어·주소만 끊기 */
   word-break: keep-all;
+  overflow-wrap: break-word;
+  /* 소개 배경을 화면 끝까지 넓힐 때 가로 스크롤이 생기지 않게 */
+  overflow-x: clip;
+}
+
+/* profile.yml 의 줄바꿈(엔터)은 그대로, 빈 줄은 문단 간격으로 */
+.paragraphs p {
+  margin: 0;
+  white-space: pre-line;
+  /* 마지막 줄에 단어 하나만 남는 것을 줄여 줌 (지원 브라우저에서) */
+  text-wrap: pretty;
+}
+.paragraphs p + p {
+  margin-top: 0.85em;
 }
 
 a {
@@ -62,7 +81,7 @@ ul {
 }
 
 .container {
-  max-width: 760px;
+  max-width: 1080px;
   margin: 0 auto;
   padding: 0 20px;
 }
@@ -109,7 +128,80 @@ ul {
 
 /* ───────── 소개 ───────── */
 .hero {
+  position: relative;
+  isolation: isolate;
   padding: 96px 0 72px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 56px;
+}
+
+/* 소개 배경: 화면 양끝까지 옅은 색 번짐 + 은은한 점 무늬 (글 영역 폭과 상관없이) */
+.hero::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  top: -56px; /* 헤더 아래까지 */
+  bottom: 0;
+  left: 50%;
+  width: 100vw;
+  transform: translateX(-50%);
+  background:
+    radial-gradient(ellipse 60% 70% at 85% 30%, color-mix(in srgb, var(--accent) 14%, transparent), transparent 70%),
+    radial-gradient(ellipse 50% 60% at 10% 90%, color-mix(in srgb, var(--accent-2) 10%, transparent), transparent 70%),
+    radial-gradient(color-mix(in srgb, var(--text) 9%, transparent) 1px, transparent 1px) 0 0 / 22px 22px;
+  /* 점 무늬가 아래로 갈수록 사라지게 */
+  mask-image: linear-gradient(to bottom, #000 60%, transparent);
+}
+
+/* 소개 오른쪽 이미지 + 뒤쪽 색 블록 */
+.hero-media-frame {
+  position: relative;
+}
+.hero-media-frame::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: 24px;
+  background: linear-gradient(135deg, var(--accent), var(--accent-2));
+  opacity: 0.22;
+  transform: translate(16px, 16px);
+}
+
+.hero-media {
+  width: 280px;
+  /* 증명사진 같은 세로형(4:5) 사진에 맞춤 */
+  aspect-ratio: 4 / 5;
+  border-radius: 24px;
+  overflow: hidden;
+  background: var(--card);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow);
+}
+
+.hero-image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  /* 잘려야 할 때는 얼굴이 있는 위쪽을 남김 */
+  object-position: center top;
+}
+
+.hero-media--placeholder {
+  display: grid;
+  place-items: center;
+  border-style: dashed;
+  color: var(--muted);
+  font-size: 0.9rem;
+  text-align: center;
+  line-height: 1.8;
+}
+
+.hero-media--placeholder code {
+  font-size: 0.8rem;
 }
 
 .eyebrow {
@@ -126,11 +218,27 @@ ul {
   letter-spacing: -0.03em;
 }
 
+/* 이름만 포인트 색 */
+.hero-name {
+  background: linear-gradient(120deg, var(--accent), var(--accent-2));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
 .hero-intro {
   margin: 24px 0 0;
-  max-width: 560px;
+  /* 화면은 넓어도 문장은 한 줄이 너무 길지 않게 */
+  max-width: 640px;
   color: var(--text-sub);
   font-size: 1.05rem;
+  line-height: 1.8;
+}
+
+/* 첫 문장(한 줄 소개)은 조금 더 진하게 */
+.hero-intro p:first-child {
+  color: var(--text);
+  font-weight: 600;
 }
 
 .links {
@@ -158,18 +266,48 @@ ul {
   border-top: 1px solid var(--line);
 }
 
+main {
+  counter-reset: section;
+}
+
 .section-title {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
   margin: 0 0 28px;
   font-size: 1.35rem;
   font-weight: 700;
   letter-spacing: -0.02em;
 }
 
+/* 섹션 번호 "01" — 보이는 섹션 순서대로 자동으로 매겨짐 */
+.section-title::before {
+  counter-increment: section;
+  content: counter(section, decimal-leading-zero);
+  color: var(--accent);
+  font-size: 0.9rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+/* 스크롤 등장 효과 (useReveal 이 html 에 reveal-ready 를 붙였을 때만) */
+.reveal-ready .section {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+.reveal-ready .section.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
 /* ───────── 기술 스택 ───────── */
 .stack-list {
   margin: 0;
   display: grid;
-  gap: 14px;
+  /* 넓은 화면 2열, 좁으면 자동으로 1열 */
+  grid-template-columns: repeat(auto-fit, minmax(420px, 1fr));
+  gap: 16px 48px;
 }
 
 .stack-row {
@@ -202,6 +340,16 @@ ul {
   font-weight: 500;
 }
 
+/* 기술 스택·프로젝트 태그: 분야별 색 (컴포넌트가 --tone 을 넣어 줌) */
+.stack-row--toned dt {
+  color: var(--tone);
+}
+.stack-row--toned .tag,
+.tag--toned {
+  background: color-mix(in srgb, var(--tone) 12%, transparent);
+  color: color-mix(in srgb, var(--tone) 75%, var(--text));
+}
+
 .tags {
   display: flex;
   flex-wrap: wrap;
@@ -212,32 +360,87 @@ ul {
 /* ───────── 프로젝트 ───────── */
 .project-list {
   display: grid;
-  gap: 36px;
+  grid-template-columns: repeat(auto-fill, minmax(420px, 1fr));
+  gap: 16px;
+}
+
+.project {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  padding: 24px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--bg);
+  transition: border-color 0.15s, box-shadow 0.15s, transform 0.15s;
+}
+.project:hover {
+  border-color: color-mix(in srgb, var(--accent) 45%, var(--line));
+  box-shadow: 0 6px 20px color-mix(in srgb, var(--text) 8%, transparent);
+  transform: translateY(-2px);
 }
 
 .project-head {
   display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  gap: 12px;
-  flex-wrap: wrap;
+  flex-direction: column;
+  gap: 2px;
+}
+
+/* 카드 위쪽 얇은 색 띠 */
+.project::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto;
+  height: 3px;
+  background: linear-gradient(90deg, var(--accent), var(--accent-2));
 }
 
 .project-name {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
   margin: 0;
   font-size: 1.15rem;
   font-weight: 700;
 }
 
-.project-summary {
-  margin: 8px 0 0;
+/* 역할 배지 (팀장 / 개인) */
+.badge {
+  padding: 1px 8px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
   color: var(--text-sub);
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+.badge--lead {
+  border-color: transparent;
+  background: color-mix(in srgb, var(--accent) 14%, transparent);
+  color: var(--accent);
+}
+
+.project-summary {
+  margin: 12px 0 0;
+  color: var(--text-sub);
+  font-size: 0.95rem;
+  line-height: 1.75;
+}
+.project-summary p + p {
+  margin-top: 0.6em;
+}
+
+/* 카드 높이가 달라도 기술 태그는 항상 카드 아래쪽에 */
+.project .tags {
+  margin-top: auto;
+  padding-top: 16px;
 }
 
 /* ───────── GitHub ───────── */
 .repo-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
   gap: 12px;
 }
 
@@ -251,6 +454,12 @@ ul {
 .repo-name {
   font-weight: 700;
   word-break: break-all;
+}
+
+/* 저장소 주인 (팀 저장소인지 구분) */
+.repo-owner {
+  margin: 0 0 2px;
+  font-size: 0.8rem;
 }
 
 .repo-desc {
@@ -267,6 +476,26 @@ ul {
   font-size: 0.82rem;
 }
 
+/* 언어 앞 색 점 (GitHub 와 같은 색) */
+.repo-lang {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+.repo-lang-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+}
+
+.repo {
+  transition: border-color 0.15s, transform 0.15s;
+}
+.repo:hover {
+  border-color: color-mix(in srgb, var(--accent) 45%, var(--line));
+  transform: translateY(-2px);
+}
+
 /* ───────── 푸터 ───────── */
 .site-footer {
   padding: 40px 0 56px;
@@ -274,9 +503,101 @@ ul {
 }
 
 /* ───────── 모바일 ───────── */
+/* 자격증 · 수상: 넓은 화면 2열, 좁으면 1열 */
+.credentials {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 32px 48px;
+}
+
+.credential-group-title {
+  margin: 0 0 8px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.credential-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.credential {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 16px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--line);
+}
+.credential:last-child {
+  border-bottom: none;
+}
+
+.credential-name {
+  margin: 0;
+  font-weight: 600;
+}
+
+.credential-issuer {
+  margin: 2px 0 0;
+  font-size: 0.875rem;
+}
+
+.credential-date {
+  flex-shrink: 0;
+  font-size: 0.875rem;
+  font-variant-numeric: tabular-nums;
+}
+
+/* 태블릿 이하: 2열 카드를 1열로 */
+@media (max-width: 900px) {
+  .stack-list,
+  .project-list {
+    grid-template-columns: 1fr;
+  }
+
+  /* 이미지를 글 위로 올리고 작게 */
+  .hero {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+  .hero-media-frame {
+    order: -1;
+    justify-self: start;
+  }
+  .hero-media-frame::before {
+    border-radius: 20px;
+    transform: translate(10px, 10px);
+  }
+  .hero-media {
+    width: 140px;
+    border-radius: 20px;
+  }
+}
+
+/* 애니메이션 줄이기 설정을 켠 사용자: 움직임 없이 */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .project,
+  .repo {
+    transition: none;
+  }
+  .project:hover,
+  .repo:hover {
+    transform: none;
+  }
+}
+
 @media (max-width: 560px) {
   .hero {
     padding: 64px 0 48px;
+  }
+  .project {
+    padding: 20px;
   }
   .stack-row {
     grid-template-columns: 1fr;

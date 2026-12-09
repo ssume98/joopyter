@@ -1,11 +1,13 @@
 import { useEffect } from 'react'
 import { api } from './api/client'
+import { CredentialsSection } from './components/CredentialsSection'
 import { GitHubSection } from './components/GitHubSection'
 import { Header } from './components/Header'
 import { Hero } from './components/Hero'
 import { ProjectsSection } from './components/ProjectsSection'
 import { StackSection } from './components/StackSection'
 import { useApi } from './hooks/useApi'
+import { useReveal } from './hooks/useReveal'
 
 const CURRENT_YEAR = new Date().getFullYear()
 
@@ -16,6 +18,8 @@ export default function App() {
   useEffect(() => {
     if (profile) document.title = `${profile.name} · ${profile.headline}`
   }, [profile])
+
+  useReveal(profile !== null)
 
   return (
     <>
@@ -34,8 +38,9 @@ export default function App() {
           <>
             <Hero profile={profile} />
             <StackSection stacks={profile.stacks} />
-            <ProjectsSection projects={profile.projects} />
+            <ProjectsSection projects={profile.projects} stacks={profile.stacks} />
             {profile.githubUrl && <GitHubSection githubUrl={profile.githubUrl} />}
+            <CredentialsSection certifications={profile.certifications} awards={profile.awards} />
           </>
         )}
       </main>
