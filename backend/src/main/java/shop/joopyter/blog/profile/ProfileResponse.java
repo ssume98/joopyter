@@ -12,8 +12,11 @@ public record ProfileResponse(
         String intro,
         String email,
         String githubUrl,
+        String imageUrl,
         List<SiteProfile.StackGroup> stacks,
-        List<ProjectResponse> projects
+        List<ProjectResponse> projects,
+        List<SiteProfile.Credential> certifications,
+        List<SiteProfile.Credential> awards
 ) {
 
     public static ProfileResponse from(SiteProfile profile) {
@@ -23,8 +26,11 @@ public record ProfileResponse(
                 profile.intro(),
                 profile.hasEmail() ? profile.email() : null,
                 profile.githubUrl(),
+                profile.hasImage() ? profile.image() : null,
                 profile.stacks(),
-                profile.projects().stream().map(ProjectResponse::from).toList()
+                profile.projects().stream().map(ProjectResponse::from).toList(),
+                profile.certifications(),
+                profile.awards()
         );
     }
 

@@ -14,13 +14,20 @@ public record SiteProfile(
         String intro,
         String email,
         String githubUsername,
+        List<String> githubRepos,
+        String image,
         List<StackGroup> stacks,
-        List<Project> projects
+        List<Project> projects,
+        List<Credential> certifications,
+        List<Credential> awards
 ) {
 
     public SiteProfile {
+        githubRepos = githubRepos == null ? List.of() : List.copyOf(githubRepos);
         stacks = stacks == null ? List.of() : List.copyOf(stacks);
         projects = projects == null ? List.of() : List.copyOf(projects);
+        certifications = certifications == null ? List.of() : List.copyOf(certifications);
+        awards = awards == null ? List.of() : List.copyOf(awards);
     }
 
     public boolean hasEmail() {
@@ -29,6 +36,10 @@ public record SiteProfile(
 
     public boolean hasGithub() {
         return githubUsername != null && !githubUsername.isBlank();
+    }
+
+    public boolean hasImage() {
+        return image != null && !image.isBlank();
     }
 
     public String githubUrl() {
@@ -49,5 +60,9 @@ public record SiteProfile(
         public boolean hasUrl() {
             return url != null && !url.isBlank();
         }
+    }
+
+    /** 자격증·수상 한 줄. 예) SQLD / 한국데이터산업진흥원 / 2026.06 */
+    public record Credential(String name, String issuer, String date) {
     }
 }
