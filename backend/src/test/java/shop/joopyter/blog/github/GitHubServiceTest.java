@@ -82,6 +82,48 @@ class GitHubServiceTest {
     }
 
     @Test
+    void 골라_둔_저장소를_적은_순서대로_돌려준다() {
+        server.expect(once(), requestTo("https://api.github.com/repos/team/second"))
+                .andRespond(withSuccess(repoJson("second", "team/second"), MediaType.APPLICATION_JSON));
+        server.expect(once(), requestTo("https://api.github.com/repos/tester/first"))
+                .andRespond(withSuccess(repoJson("first", "tester/first"), MediaType.APPLICATION_JSON));
+
+        List<GitHubRepo> repos = service.featuredRepos(List.of("team/second", "tester/first"));
+
+        assertThat(repos).extracting(GitHubRepo::fullName).containsExactly("team/second", "tester/first");
+        server.verify();
+    }
+
+    @Test
+    void 골라_둔_저장소_중_하나라도_실패하면_마지막_성공_결과를_돌려준다() {
+        server.expect(once(), requestTo("https://api.github.com/repos/team/a"))
+                .andRespond(withSuccess(repoJson("a", "team/a"), MediaType.APPLICATION_JSON));
+        server.expect(once(), requestTo("https://api.github.com/repos/team/a"))
+                .andRespond(withStatus(HttpStatus.NOT_FOUND));
+
+        service.featuredRepos(List.of("team/a"));
+        clock.advance(Duration.ofHours(1));
+        List<GitHubRepo> afterFailure = service.featuredRepos(List.of("team/a"));
+
+        assertThat(afterFailure).extracting(GitHubRepo::name).containsExactly("a");
+        server.verify();
+    }
+
+    @Test
+    void owner_repo_형식이_아니면_호출하지_않는다() {
+        assertThat(service.featuredRepos(List.of("../users", "no-slash", ""))).isEmpty();
+        server.verify();
+    }
+
+    private static String repoJson(String name, String fullName) {
+        return """
+                {"name": "%s", "full_name": "%s", "html_url": "https://github.com/%s",
+                 "stargazers_count": 0, "pushed_at": "2026-11-01T00:00:00Z", "fork": false,
+                 "language": "Java", "description": null}
+                """.formatted(name, fullName, fullName);
+    }
+
+    @Test
     void 아이디가_비어있으면_호출하지_않고_빈_목록() {
         assertThat(service.recentRepos("")).isEmpty();
         assertThat(service.recentRepos(null)).isEmpty();

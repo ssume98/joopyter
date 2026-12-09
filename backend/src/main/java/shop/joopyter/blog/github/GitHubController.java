@@ -20,13 +20,17 @@ public class GitHubController {
     }
 
     /**
-     * 사이트 주인의 최근 GitHub 저장소.
-     * 조회할 아이디는 서버 설정(profile.yml)으로만 정합니다.
-     * 요청 파라미터로 받으면 남의 아이디로 이 서버를 GitHub 조회 대리인처럼 쓸 수 있기 때문입니다.
+     * 메인에 보여줄 GitHub 저장소.
+     * profile.yml 의 github-repos 에 골라 둔 저장소가 있으면 그것을, 없으면 내 계정의 최근 저장소를 돌려줍니다.
+     * 조회 대상은 서버 설정으로만 정합니다. 요청 파라미터로 받으면
+     * 남의 저장소를 이 서버를 통해 조회하는 대리인처럼 쓸 수 있기 때문입니다.
      */
     @GetMapping("/repos")
-    public List<GitHubRepoResponse> recentRepos() {
-        return gitHubService.recentRepos(profile.githubUsername()).stream()
+    public List<GitHubRepoResponse> repos() {
+        List<GitHubRepo> repos = profile.githubRepos().isEmpty()
+                ? gitHubService.recentRepos(profile.githubUsername())
+                : gitHubService.featuredRepos(profile.githubRepos());
+        return repos.stream()
                 .map(GitHubRepoResponse::from)
                 .toList();
     }
