@@ -46,3 +46,8 @@ npm run dev
 cd backend && ./gradlew test
 cd frontend && npm run lint && npm run build
 ```
+
+## 배포
+
+AWS EC2 + Docker Compose + Nginx(HTTPS), GitHub Actions 로 main 에 push 하면 자동 배포됩니다.
+자세한 설정 순서는 [deploy/README.md](deploy/README.md) 참고.

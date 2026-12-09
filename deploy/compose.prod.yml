@@ -1,0 +1,78 @@
+# ─────────────────────────────────────────────────────────────
+# 운영 서버(EC2)에서 쓰는 compose 파일
+#   web     : Nginx + React 화면. 80/443 으로 외부에 공개되는 유일한 컨테이너
+#   backend : Spring Boot API. 외부 포트 없음 (web 을 통해서만 접근)
+#   mysql   : DB. 외부 포트 없음
+#   certbot : HTTPS 인증서 자동 갱신
+#
+# 서버의 같은 폴더에 .env 파일이 있어야 합니다. (.env.prod.example 참고)
+# 이미지는 GitHub Actions 가 만들어 GitHub Container Registry(ghcr.io)에 올립니다.
+# ─────────────────────────────────────────────────────────────
+name: joopyter
+
+services:
+  web:
+    image: ghcr.io/ssume98/joopyter-web:latest
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - certbot-conf:/etc/letsencrypt:ro
+      - certbot-www:/var/www/certbot:ro
+    depends_on:
+      - backend
+
+  backend:
+    image: ghcr.io/ssume98/joopyter-backend:latest
+    restart: unless-stopped
+    environment:
+      DB_URL: jdbc:mysql://mysql:3306/${MYSQL_DATABASE}?serverTimezone=Asia/Seoul&characterEncoding=UTF-8
+      DB_USERNAME: ${MYSQL_USER}
+      DB_PASSWORD: ${MYSQL_PASSWORD}
+      GITHUB_TOKEN: ${GITHUB_TOKEN:-}
+      TZ: Asia/Seoul
+    depends_on:
+      mysql:
+        condition: service_healthy
+
+  mysql:
+    image: mysql:8.4
+    restart: unless-stopped
+    environment:
+      MYSQL_DATABASE: ${MYSQL_DATABASE}
+      MYSQL_USER: ${MYSQL_USER}
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD}
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
+      TZ: Asia/Seoul
+    command:
+      - --character-set-server=utf8mb4
+      - --collation-server=utf8mb4_unicode_ci
+      # 메모리 1GB 서버용으로 작게
+      - --performance-schema=OFF
+      - --innodb-buffer-pool-size=64M
+      - --max-connections=30
+    volumes:
+      - mysql-data:/var/lib/mysql
+    healthcheck:
+      # 127.0.0.1(TCP)로 확인: 첫 실행 때 MySQL 이 초기화용으로 잠깐 띄우는 서버는 네트워크를 받지 않으므로,
+      # localhost(소켓)로 확인하면 초기화 중에 "준비됨"으로 잘못 판단해 백엔드가 먼저 떠서 실패합니다.
+      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -u root -p$$MYSQL_ROOT_PASSWORD --silent"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 30s
+
+  certbot:
+    image: certbot/certbot:latest
+    restart: unless-stopped
+    volumes:
+      - certbot-conf:/etc/letsencrypt
+      - certbot-www:/var/www/certbot
+    # 12시간마다 갱신 시도 (만료 30일 전부터 실제로 갱신됨)
+    entrypoint: ["/bin/sh", "-c", "trap exit TERM; while :; do certbot renew --webroot -w /var/www/certbot --quiet; sleep 12h & wait $${!}; done"]
+
+volumes:
+  mysql-data:
+  certbot-conf:
+  certbot-www:
