@@ -26,11 +26,13 @@ Parameters:
     Type: AWS::SSM::Parameter::Value<AWS::EC2::Image::Id>
     Default: /aws/service/canonical/ubuntu/server/24.04/stable/current/amd64/hvm/ebs-gp3/ami-id
     Description: Latest Ubuntu 24.04 LTS x86_64 AMI published by Canonical.
-  GitHubRepo:
+  GitHubOidcSubject:
     Type: String
-    Default: ssume98/joopyter
-    AllowedPattern: "[A-Za-z0-9-]+/[A-Za-z0-9._-]+"
-    Description: owner/repo allowed to deploy (main branch only).
+    Default: "repo:ssume98@85819979/joopyter@1488534231:ref:refs/heads/main"
+    AllowedPattern: "^repo:[^*?]+:ref:refs/heads/main$"
+    Description: >-
+      Exact "sub" claim GitHub puts in the OIDC token for the main branch. GitHub includes the owner
+      and repository IDs (owner@id/repo@id), so a renamed or re-created repository cannot deploy.
   CreateGitHubOidcProvider:
     Type: String
     Default: "true"
@@ -250,9 +252,9 @@ Resources:
       com.aws.cloudformation.Context:
         why: >-
           GitHub Actions assumes this role with OIDC (no stored AWS keys) and may only run the
-          AWS-RunShellScript document on this one instance, from the main branch of GitHubRepo.
+          AWS-RunShellScript document on this one instance, from the main branch named in GitHubOidcSubject.
         must:
-          - Keep the sub condition pinned to the main branch of GitHubRepo.
+          - Keep the sub condition pinned to GitHubOidcSubject (exact match, no wildcards).
     Properties:
       MaxSessionDuration: 3600
       AssumeRolePolicyDocument:
@@ -265,7 +267,7 @@ Resources:
             Condition:
               StringEquals:
                 token.actions.githubusercontent.com:aud: sts.amazonaws.com
-                token.actions.githubusercontent.com:sub: !Sub repo:${GitHubRepo}:ref:refs/heads/main
+                token.actions.githubusercontent.com:sub: !Ref GitHubOidcSubject
       Policies:
         - PolicyName: deploy-via-ssm
           PolicyDocument:
