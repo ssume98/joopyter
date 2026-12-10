@@ -107,22 +107,43 @@ jobs:
       (needs.changes.outputs.backend == 'true' || needs.changes.outputs.frontend == 'true' ||
        needs.changes.outputs.deploy == 'true' || github.event_name == 'workflow_dispatch')
     runs-on: ubuntu-latest
+    # SSH 대신 AWS SSM 으로 서버에 명령을 보냅니다. (22번 포트를 열지 않음)
+    # AWS 키를 저장하지 않고, GitHub OIDC 로 deploy/ec2.yml 이 만든 역할을 잠깐 빌려 씁니다.
+    permissions:
+      id-token: write
+      contents: read
     steps:
-      - uses: actions/checkout@v4
-      - name: SSH 키 준비
+      - uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ vars.AWS_DEPLOY_ROLE_ARN }}
+          aws-region: ap-northeast-2
+      - name: 새 이미지로 교체 (SSM)
+        env:
+          INSTANCE_ID: ${{ vars.EC2_INSTANCE_ID }}
         run: |
-          mkdir -p ~/.ssh
-          echo "${{ secrets.EC2_SSH_KEY }}" > ~/.ssh/id_ed25519
-          chmod 600 ~/.ssh/id_ed25519
-          ssh-keyscan -H "${{ secrets.EC2_HOST }}" >> ~/.ssh/known_hosts
-      - name: compose 파일 올리기
-        run: scp deploy/compose.prod.yml "${{ secrets.EC2_USER }}@${{ secrets.EC2_HOST }}:~/joopyter/compose.yml"
-      - name: 새 이미지로 교체
-        run: |
-          ssh "${{ secrets.EC2_USER }}@${{ secrets.EC2_HOST }}" '
-            set -e
-            cd ~/joopyter
-            docker compose pull --quiet
-            docker compose up -d --remove-orphans
-            docker image prune -f
-          '
+          COMPOSE_URL="https://raw.githubusercontent.com/${GITHUB_REPOSITORY}/${GITHUB_SHA}/deploy/compose.prod.yml"
+          PARAMS=$(jq -n --arg url "$COMPOSE_URL" '{commands: [
+            "set -eu",
+            "cd /home/ubuntu/joopyter",
+            ("curl -fsSL " + $url + " -o compose.yml"),
+            "chown ubuntu:ubuntu compose.yml",
+            "docker compose pull --quiet",
+            "docker compose up -d --remove-orphans",
+            "docker image prune -f",
+            "docker compose ps"
+          ]}')
+          CMD_ID=$(aws ssm send-command --instance-ids "$INSTANCE_ID" \
+            --document-name AWS-RunShellScript --comment "deploy ${GITHUB_SHA::7}" \
+            --parameters "$PARAMS" --query Command.CommandId --output text)
+          echo "command: $CMD_ID"
+          # 이미지 받는 데 몇 분 걸릴 수 있어서 최대 10분 기다림
+          for i in $(seq 1 60); do
+            sleep 10
+            STATUS=$(aws ssm get-command-invocation --command-id "$CMD_ID" --instance-id "$INSTANCE_ID" \
+              --query Status --output text 2>/dev/null || echo Pending)
+            case "$STATUS" in Pending|InProgress|Delayed) continue ;; *) break ;; esac
+          done
+          aws ssm get-command-invocation --command-id "$CMD_ID" --instance-id "$INSTANCE_ID" \
+            --query '[StandardOutputContent, StandardErrorContent]' --output text
+          echo "status: $STATUS"
+          test "$STATUS" = "Success"
