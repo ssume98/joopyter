@@ -1,5 +1,6 @@
 import { useEffect } from 'react'
 import { api } from './api/client'
+import { ContactSection } from './components/ContactSection'
 import { CredentialsSection } from './components/CredentialsSection'
 import { GitHubSection } from './components/GitHubSection'
 import { Header } from './components/Header'
@@ -23,7 +24,7 @@ export default function App() {
 
   return (
     <>
-      <Header showGitHub={Boolean(profile?.githubUrl)} />
+      <Header showGitHub={Boolean(profile?.githubUrl)} showContact={Boolean(profile?.email)} />
 
       <main className="container">
         {profileState.status === 'loading' && <p className="page-status muted">불러오는 중…</p>}
@@ -41,6 +42,7 @@ export default function App() {
             <ProjectsSection projects={profile.projects} stacks={profile.stacks} />
             {profile.githubUrl && <GitHubSection githubUrl={profile.githubUrl} />}
             <CredentialsSection certifications={profile.certifications} awards={profile.awards} />
+            <ContactSection email={profile.email} githubUrl={profile.githubUrl} />
           </>
         )}
       </main>

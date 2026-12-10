@@ -551,6 +551,57 @@ main {
   font-variant-numeric: tabular-nums;
 }
 
+/* ───────── 연락처 ───────── */
+.contact-lead {
+  margin: 0;
+  color: var(--text-sub);
+  font-size: 1.05rem;
+  line-height: 1.8;
+}
+
+.contact-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-top: 24px;
+}
+
+/* 이메일은 가장 눈에 띄는 버튼으로 */
+.contact-email {
+  padding: 10px 20px;
+  border-radius: 999px;
+  background: linear-gradient(120deg, var(--accent), var(--accent-2));
+  color: #fff;
+  font-weight: 600;
+  word-break: break-all;
+  transition: opacity 0.15s;
+}
+.contact-email:hover {
+  color: #fff;
+  opacity: 0.9;
+}
+
+.contact-copy {
+  background: none;
+  color: inherit;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+/* 화면에는 안 보이고 스크린 리더만 읽는 글 */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
 /* 태블릿 이하: 2열 카드를 1열로 */
 @media (max-width: 900px) {
   .stack-list,
