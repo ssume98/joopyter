@@ -46,6 +46,7 @@ site:
     - category: "AI"
       items: [ "FastAPI", "LangChain", "LangGraph", "RAG (Chroma)", "OpenAI API", "Ollama", "YOLO", "Pandas" ]
 
+  # 프로젝트 카드. url 은 코드 저장소(GitHub), demo 는 실제로 접속해 볼 수 있는 배포 사이트(있을 때만).
   projects:
     - name: "Joopyter"
       period: "2026.12 ~ 진행 중 · 개인"
@@ -64,6 +65,7 @@ site:
         1차 프로젝트(케이크샵)를 연동용으로 리팩토링하며 성능을 개선했습니다.
       tech: [ "Spring Boot 4", "Spring Security", "JPA", "MariaDB", "Flyway", "React", "TypeScript", "FastAPI", "Docker", "GitHub Actions" ]
       url: "https://github.com/team-sweethan/DonWorry"
+      demo: "https://donworry.shinhanacademy.co.kr"
 
     - name: "스윗한 케이크샵"
       period: "2026.07 ~ 2026.08 · 신한DS 금융SW 아카데미 · 6인 팀장"
@@ -73,6 +75,7 @@ site:
         이후 2차 프로젝트(돈워리)와 연동하도록 리팩토링하고 화면을 개선했습니다.
       tech: [ "Spring Boot 4", "Spring Security · OAuth2", "MyBatis", "MariaDB", "Flyway", "Thymeleaf", "AWS S3", "GitHub Actions" ]
       url: "https://github.com/team-sweethan/cakeshop_refactoring"
+      demo: "https://sweethan.shinhanacademy.co.kr"
 
     - name: "같이갈래?"
       period: "2023.10 ~ 2023.12 · 한국소프트웨어산업협회 · 4인 팀원"

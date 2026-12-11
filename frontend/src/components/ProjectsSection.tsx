@@ -44,6 +44,20 @@ export function ProjectsSection({ projects, stacks }: Props) {
                 <span className="muted">{project.period}</span>
               </div>
               {project.summary && <Paragraphs className="project-summary" text={project.summary} />}
+              {(project.demo || project.url) && (
+                <div className="project-links">
+                  {project.demo && (
+                    <a className="project-link project-link--demo" href={project.demo} target="_blank" rel="noopener noreferrer">
+                      사이트 방문 ↗
+                    </a>
+                  )}
+                  {project.url && (
+                    <a className="project-link" href={project.url} target="_blank" rel="noopener noreferrer">
+                      GitHub ↗
+                    </a>
+                  )}
+                </div>
+              )}
               <div className="tags">
                 {project.tech.map((t) => {
                   const tone = toneOf(t)

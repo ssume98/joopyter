@@ -431,6 +431,36 @@ main {
   margin-top: 0.6em;
 }
 
+/* 배포 사이트 · 코드 저장소 링크 */
+.project-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.project-link {
+  padding: 5px 12px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  transition: border-color 0.15s, color 0.15s;
+}
+.project-link:hover {
+  border-color: var(--accent);
+}
+
+/* 배포 사이트는 눈에 띄게 */
+.project-link--demo {
+  border-color: transparent;
+  background: color-mix(in srgb, var(--accent) 14%, transparent);
+  color: var(--accent);
+}
+.project-link--demo:hover {
+  border-color: var(--accent);
+}
+
 /* 카드 높이가 달라도 기술 태그는 항상 카드 아래쪽에 */
 .project .tags {
   margin-top: auto;

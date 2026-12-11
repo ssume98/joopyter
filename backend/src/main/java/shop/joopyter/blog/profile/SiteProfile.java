@@ -52,13 +52,21 @@ public record SiteProfile(
         }
     }
 
-    public record Project(String name, String period, String summary, List<String> tech, String url) {
+    /**
+     * @param url  코드 저장소 주소 (GitHub)
+     * @param demo 실제로 접속해 볼 수 있는 배포 사이트 주소 (없으면 비워 둠)
+     */
+    public record Project(String name, String period, String summary, List<String> tech, String url, String demo) {
         public Project {
             tech = tech == null ? List.of() : List.copyOf(tech);
         }
 
         public boolean hasUrl() {
             return url != null && !url.isBlank();
+        }
+
+        public boolean hasDemo() {
+            return demo != null && !demo.isBlank();
         }
     }
 

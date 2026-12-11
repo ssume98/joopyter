@@ -10,7 +10,10 @@ export interface Project {
   period: string
   summary: string
   tech: string[]
+  /** 코드 저장소 (GitHub) */
   url: string | null
+  /** 배포된 사이트. 없으면 null */
+  demo: string | null
 }
 
 export interface Credential {

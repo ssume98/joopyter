@@ -34,7 +34,7 @@ public record ProfileResponse(
         );
     }
 
-    public record ProjectResponse(String name, String period, String summary, List<String> tech, String url) {
+    public record ProjectResponse(String name, String period, String summary, List<String> tech, String url, String demo) {
 
         static ProjectResponse from(SiteProfile.Project project) {
             return new ProjectResponse(
@@ -42,7 +42,8 @@ public record ProfileResponse(
                     project.period(),
                     project.summary(),
                     project.tech(),
-                    project.hasUrl() ? project.url() : null
+                    project.hasUrl() ? project.url() : null,
+                    project.hasDemo() ? project.demo() : null
             );
         }
     }
