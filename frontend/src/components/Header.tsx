@@ -35,11 +35,11 @@ export function Header({ showExperience, showGitHub, showContact }: Props) {
         </a>
         <div className="header-right">
           <nav className="nav">
-            {showExperience && <a href="#experience">Experience</a>}
-            <a href="#stack">Stack</a>
-            <a href="#projects">Projects</a>
-            {showGitHub && <a href="#github">GitHub</a>}
-            {showContact && <a href="#contact">Contact</a>}
+            {showExperience && <a href="/#experience">Experience</a>}
+            <a href="/#stack">Stack</a>
+            <a href="/#projects">Projects</a>
+            {showGitHub && <a href="/#github">GitHub</a>}
+            {showContact && <a href="/#contact">Contact</a>}
           </nav>
           <button type="button" className="theme-toggle" onClick={toggle} aria-label={label} title={label}>
             {theme === 'dark' ? <SunIcon /> : <MoonIcon />}

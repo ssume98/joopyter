@@ -78,9 +78,12 @@ site:
     - category: "AI"
       items: [ "FastAPI", "LangChain", "LangGraph", "RAG (Chroma)", "OpenAI API", "Ollama", "YOLO", "Pandas" ]
 
-  # 프로젝트 카드. url 은 코드 저장소(GitHub), demo 는 실제로 접속해 볼 수 있는 배포 사이트(있을 때만).
+  # 프로젝트 카드.
+  #   slug : 상세 페이지 주소(/projects/slug). resources/projects/slug.md 가 있으면 카드에서 상세 페이지로 이어집니다.
+  #   url  : 코드 저장소(GitHub), demo: 실제로 접속해 볼 수 있는 배포 사이트(있을 때만).
   projects:
-    - name: "Joopyter"
+    - slug: "joopyter"
+      name: "Joopyter"
       period: "2026.12 ~ 진행 중 · 개인"
       summary: |-
         지금 보고 계신 이 사이트입니다.
@@ -89,7 +92,8 @@ site:
       tech: [ "Java 21", "Spring Boot 4", "React", "TypeScript", "MySQL", "Docker" ]
       url: "https://github.com/ssume98/joopyter"
 
-    - name: "돈워리 (DonWorry)"
+    - slug: "donworry"
+      name: "돈워리 (DonWorry)"
       period: "2026.10 ~ 2026.11 · 신한DS 금융SW 아카데미 · 6인 팀장"
       summary: |-
         가맹점 사장님을 위한 금융 + AI 기반 결제 운영 B2B 플랫폼입니다.
@@ -98,7 +102,8 @@ site:
       tech: [ "Spring Boot 4", "JPA", "MariaDB", "Flyway", "React", "TypeScript", "Docker", "GitHub Actions" ]
       url: "https://github.com/team-sweethan/DonWorry"
 
-    - name: "스윗한 케이크샵"
+    - slug: "cakeshop"
+      name: "스윗한 케이크샵"
       period: "2026.07 ~ 2026.08 · 신한DS 금융SW 아카데미 · 6인 팀장"
       summary: |-
         온라인 케이크 쇼핑몰입니다.
@@ -107,7 +112,8 @@ site:
       tech: [ "Spring Boot 4", "Spring Security · OAuth2", "MyBatis", "MariaDB", "Flyway", "Thymeleaf", "AWS S3", "GitHub Actions" ]
       url: "https://github.com/team-sweethan/cakeshop_refactoring"
 
-    - name: "같이갈래?"
+    - slug: "gatchigallae"
+      name: "같이갈래?"
       period: "2023.10 ~ 2023.12 · 한국소프트웨어산업협회 · 4인 팀원"
       summary: |-
         여행 일정 공유와 동행 모집, SNS, 실시간 채팅을 제공하는 여행 커뮤니티 사이트입니다.

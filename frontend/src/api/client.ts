@@ -1,4 +1,4 @@
-import type { GitHubRepo, Profile } from './types'
+import type { GitHubRepo, Profile, ProjectDetail } from './types'
 
 export class ApiError extends Error {
   readonly status: number
@@ -24,4 +24,6 @@ async function getJson<T>(path: string, signal?: AbortSignal): Promise<T> {
 export const api = {
   profile: (signal?: AbortSignal) => getJson<Profile>('/api/profile', signal),
   githubRepos: (signal?: AbortSignal) => getJson<GitHubRepo[]>('/api/github/repos', signal),
+  project: (slug: string, signal?: AbortSignal) =>
+    getJson<ProjectDetail>(`/api/projects/${encodeURIComponent(slug)}`, signal),
 }

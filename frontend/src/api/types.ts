@@ -6,6 +6,8 @@ export interface StackGroup {
 }
 
 export interface Project {
+  /** 상세 페이지 주소에 쓰는 이름 (/projects/{slug}) */
+  slug: string | null
   name: string
   period: string
   summary: string
@@ -14,6 +16,14 @@ export interface Project {
   url: string | null
   /** 배포된 사이트. 없으면 null */
   demo: string | null
+  /** 상세 페이지가 있으면 true */
+  hasDetail?: boolean
+}
+
+/** GET /api/projects/{slug} */
+export interface ProjectDetail extends Omit<Project, 'hasDetail'> {
+  /** 서버가 마크다운을 바꿔 준 본문 HTML */
+  contentHtml: string
 }
 
 /** 경력 · 교육 타임라인 한 칸 */

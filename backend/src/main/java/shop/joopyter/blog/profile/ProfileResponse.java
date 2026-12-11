@@ -1,6 +1,7 @@
 package shop.joopyter.blog.profile;
 
 import java.util.List;
+import java.util.function.Predicate;
 
 /**
  * GET /api/profile 응답. 비어 있는 값(email 등)은 null 로 내려서
@@ -20,7 +21,10 @@ public record ProfileResponse(
         List<SiteProfile.Credential> awards
 ) {
 
-    public static ProfileResponse from(SiteProfile profile) {
+    /**
+     * @param hasDetail 프로젝트 slug 를 받아 상세 글이 있는지 알려 주는 함수
+     */
+    public static ProfileResponse from(SiteProfile profile, Predicate<String> hasDetail) {
         return new ProfileResponse(
                 profile.name(),
                 profile.headline(),
@@ -30,22 +34,26 @@ public record ProfileResponse(
                 profile.hasImage() ? profile.image() : null,
                 profile.experiences(),
                 profile.stacks(),
-                profile.projects().stream().map(ProjectResponse::from).toList(),
+                profile.projects().stream().map(p -> ProjectResponse.from(p, hasDetail.test(p.slug()))).toList(),
                 profile.certifications(),
                 profile.awards()
         );
     }
 
-    public record ProjectResponse(String name, String period, String summary, List<String> tech, String url, String demo) {
+    /** @param hasDetail 상세 페이지(/projects/{slug})가 있으면 true */
+    public record ProjectResponse(String slug, String name, String period, String summary, List<String> tech,
+                                  String url, String demo, boolean hasDetail) {
 
-        static ProjectResponse from(SiteProfile.Project project) {
+        static ProjectResponse from(SiteProfile.Project project, boolean hasDetail) {
             return new ProjectResponse(
+                    project.hasSlug() ? project.slug() : null,
                     project.name(),
                     project.period(),
                     project.summary(),
                     project.tech(),
                     project.hasUrl() ? project.url() : null,
-                    project.hasDemo() ? project.demo() : null
+                    project.hasDemo() ? project.demo() : null,
+                    hasDetail
             );
         }
     }

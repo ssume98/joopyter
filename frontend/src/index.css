@@ -674,6 +674,141 @@ main {
   font-variant-numeric: tabular-nums;
 }
 
+/* 카드의 "자세히 보기" */
+.project-link--detail {
+  border-color: transparent;
+  background: var(--text);
+  color: var(--bg);
+}
+.project-link--detail:hover {
+  border-color: transparent;
+  color: var(--bg);
+  opacity: 0.85;
+}
+
+/* ───────── 프로젝트 상세 ───────── */
+.project-detail {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 48px 0 64px;
+}
+
+.back-link {
+  display: inline-block;
+  color: var(--text-sub);
+  font-size: 0.95rem;
+  font-weight: 500;
+}
+
+.project-detail-head {
+  margin: 24px 0 40px;
+  padding-bottom: 32px;
+  border-bottom: 1px solid var(--line);
+}
+.project-detail-head .muted {
+  margin: 6px 0 0;
+}
+.project-detail-head .tags {
+  margin-top: 20px;
+}
+
+.project-detail-title {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 0;
+  font-size: clamp(1.75rem, 5vw, 2.25rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+}
+
+.project-detail-foot {
+  margin-top: 56px;
+  padding-top: 24px;
+  border-top: 1px solid var(--line);
+}
+
+/* 상세 본문 (마크다운에서 바뀐 HTML) */
+.prose {
+  color: var(--text-sub);
+  font-size: 1.02rem;
+  line-height: 1.85;
+}
+.prose > :first-child {
+  margin-top: 0;
+}
+.prose h2 {
+  margin: 48px 0 16px;
+  color: var(--text);
+  font-size: 1.35rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+.prose h3 {
+  margin: 28px 0 10px;
+  color: var(--text);
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+.prose p {
+  margin: 0 0 14px;
+}
+.prose strong {
+  color: var(--text);
+  font-weight: 700;
+}
+.prose a {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.prose ul,
+.prose ol {
+  margin: 0 0 16px;
+  padding-left: 1.3em;
+}
+.prose ul {
+  list-style: disc;
+}
+.prose ol {
+  list-style: decimal;
+}
+.prose li + li {
+  margin-top: 6px;
+}
+.prose li::marker {
+  color: var(--muted);
+}
+.prose code {
+  padding: 1px 6px;
+  border-radius: 6px;
+  background: var(--tag-bg);
+  color: var(--text);
+  font-size: 0.88em;
+}
+/* 표는 좁은 화면에서 옆으로 밀어서 보기 */
+.prose table {
+  display: block;
+  overflow-x: auto;
+  width: 100%;
+  margin: 0 0 20px;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+}
+.prose th,
+.prose td {
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+}
+.prose th {
+  color: var(--text);
+  font-weight: 700;
+  white-space: nowrap;
+}
+
 /* ───────── 경력 · 교육 타임라인 ───────── */
 .timeline {
   margin: 0;

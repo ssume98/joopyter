@@ -67,16 +67,21 @@ public record SiteProfile(
     }
 
     /**
+     * @param slug 상세 페이지 주소에 쓰는 영문 이름 (/projects/{slug}). 상세 글은 resources/projects/{slug}.md
      * @param url  코드 저장소 주소 (GitHub)
      * @param demo 실제로 접속해 볼 수 있는 배포 사이트 주소 (없으면 비워 둠)
      */
-    public record Project(String name, String period, String summary, List<String> tech, String url, String demo) {
+    public record Project(String slug, String name, String period, String summary, List<String> tech, String url, String demo) {
         public Project {
             tech = tech == null ? List.of() : List.copyOf(tech);
         }
 
         public boolean hasUrl() {
             return url != null && !url.isBlank();
+        }
+
+        public boolean hasSlug() {
+            return slug != null && !slug.isBlank();
         }
 
         public boolean hasDemo() {
