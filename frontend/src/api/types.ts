@@ -16,6 +16,16 @@ export interface Project {
   demo: string | null
 }
 
+/** 경력 · 교육 타임라인 한 칸 */
+export interface Experience {
+  period: string
+  organization: string
+  role: string
+  /** 경력 / 교육 / 학력 같은 짧은 분류 */
+  type: string
+  details: string[]
+}
+
 export interface Credential {
   name: string
   issuer: string
@@ -30,6 +40,7 @@ export interface Profile {
   githubUrl: string | null
   /** 소개 영역 오른쪽 이미지 (예: /images/profile.jpg). 없으면 null */
   imageUrl: string | null
+  experiences: Experience[]
   stacks: StackGroup[]
   projects: Project[]
   certifications: Credential[]

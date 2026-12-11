@@ -2,9 +2,11 @@ import { useEffect } from 'react'
 import { api } from './api/client'
 import { ContactSection } from './components/ContactSection'
 import { CredentialsSection } from './components/CredentialsSection'
+import { ExperienceSection } from './components/ExperienceSection'
 import { GitHubSection } from './components/GitHubSection'
 import { Header } from './components/Header'
 import { Hero } from './components/Hero'
+import { HeroSkeleton } from './components/HeroSkeleton'
 import { ProjectsSection } from './components/ProjectsSection'
 import { StackSection } from './components/StackSection'
 import { useApi } from './hooks/useApi'
@@ -24,10 +26,14 @@ export default function App() {
 
   return (
     <>
-      <Header showGitHub={Boolean(profile?.githubUrl)} showContact={Boolean(profile?.email)} />
+      <Header
+        showExperience={Boolean(profile?.experiences?.length)}
+        showGitHub={Boolean(profile?.githubUrl)}
+        showContact={Boolean(profile?.email)}
+      />
 
       <main className="container">
-        {profileState.status === 'loading' && <p className="page-status muted">불러오는 중…</p>}
+        {profileState.status === 'loading' && <HeroSkeleton />}
 
         {profileState.status === 'error' && (
           <p className="page-status muted">
@@ -38,6 +44,7 @@ export default function App() {
         {profile && (
           <>
             <Hero profile={profile} />
+            <ExperienceSection experiences={profile.experiences} />
             <StackSection stacks={profile.stacks} />
             <ProjectsSection projects={profile.projects} stacks={profile.stacks} />
             {profile.githubUrl && <GitHubSection githubUrl={profile.githubUrl} />}

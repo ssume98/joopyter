@@ -6,6 +6,13 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content="Java · Spring · React 풀스택 개발자의 포트폴리오와 기술 기록" />
     <title>joopyter.shop</title>
+    <script>
+      // 화면을 그리기 전에 저장해 둔 밝기 설정을 적용해서, 새로고침할 때 밝게→어둡게 깜빡이지 않게 합니다
+      try {
+        var theme = localStorage.getItem('theme')
+        if (theme === 'light' || theme === 'dark') document.documentElement.dataset.theme = theme
+      } catch (e) {}
+    </script>
     <link rel="preconnect" href="https://cdn.jsdelivr.net" />
     <link
       rel="stylesheet"

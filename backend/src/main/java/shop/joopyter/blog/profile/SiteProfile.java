@@ -16,6 +16,7 @@ public record SiteProfile(
         String githubUsername,
         List<String> githubRepos,
         String image,
+        List<Experience> experiences,
         List<StackGroup> stacks,
         List<Project> projects,
         List<Credential> certifications,
@@ -24,6 +25,7 @@ public record SiteProfile(
 
     public SiteProfile {
         githubRepos = githubRepos == null ? List.of() : List.copyOf(githubRepos);
+        experiences = experiences == null ? List.of() : List.copyOf(experiences);
         stacks = stacks == null ? List.of() : List.copyOf(stacks);
         projects = projects == null ? List.of() : List.copyOf(projects);
         certifications = certifications == null ? List.of() : List.copyOf(certifications);
@@ -44,6 +46,18 @@ public record SiteProfile(
 
     public String githubUrl() {
         return hasGithub() ? "https://github.com/" + githubUsername : null;
+    }
+
+/**
+     * 경력 · 교육 타임라인 한 칸. 예) 2022.09 ~ 2022.12 / (주)인타운 / SI 사업부 개발팀 인턴 / 경력
+     *
+     * @param type    경력, 교육, 학력 처럼 칸 옆에 붙는 짧은 분류
+     * @param details 한 줄씩 보여 줄 설명
+     */
+    public record Experience(String period, String organization, String role, String type, List<String> details) {
+        public Experience {
+            details = details == null ? List.of() : List.copyOf(details);
+        }
     }
 
     public record StackGroup(String category, List<String> items) {

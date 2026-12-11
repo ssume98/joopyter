@@ -10,10 +10,12 @@
   --accent-2: #845ef7; /* 그라데이션 보조색 (보라) */
   --tag-bg: #f2f4f6;
   --shadow: 0 12px 32px rgba(25, 31, 40, 0.1);
+  color-scheme: light;
 }
 
+/* 어두운 화면: 직접 고른 값(data-theme)이 있으면 그것을, 없으면 기기 설정을 따릅니다 */
 @media (prefers-color-scheme: dark) {
-  :root {
+  :root:not([data-theme='light']) {
     --bg: #17171c;
     --text: #f2f4f6;
     --text-sub: #c3c8cf;
@@ -24,7 +26,21 @@
     --accent-2: #a78bfa;
     --tag-bg: #2c2c35;
     --shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+    color-scheme: dark;
   }
+}
+:root[data-theme='dark'] {
+  --bg: #17171c;
+  --text: #f2f4f6;
+  --text-sub: #c3c8cf;
+  --muted: #8b95a1;
+  --line: #2c2c35;
+  --card: #1f1f26;
+  --accent: #5c9dff;
+  --accent-2: #a78bfa;
+  --tag-bg: #2c2c35;
+  --shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+  color-scheme: dark;
 }
 
 /* ───────── 기본 ───────── */
@@ -95,6 +111,55 @@ ul {
   padding: 96px 0;
 }
 
+/* ───────── 불러오는 중 (뼈대 화면) ───────── */
+.skeleton {
+  display: block;
+  border-radius: 8px;
+  background: linear-gradient(90deg, var(--tag-bg) 0%, var(--line) 50%, var(--tag-bg) 100%);
+  background-size: 200% 100%;
+  animation: skeleton-shimmer 1.4s ease-in-out infinite;
+}
+.skeleton--eyebrow {
+  width: 96px;
+  height: 18px;
+  margin-bottom: 16px;
+}
+.skeleton--title {
+  width: min(420px, 90%);
+  height: 40px;
+  margin-bottom: 10px;
+}
+.skeleton-lines {
+  display: grid;
+  gap: 12px;
+  margin-top: 24px;
+}
+.skeleton--line {
+  width: min(560px, 100%);
+  height: 16px;
+}
+.skeleton--short {
+  width: min(260px, 60%);
+}
+.skeleton--button {
+  width: 110px;
+  height: 38px;
+  border-radius: 999px;
+}
+.skeleton--image {
+  border: none;
+  box-shadow: none;
+}
+
+@keyframes skeleton-shimmer {
+  from {
+    background-position: 100% 0;
+  }
+  to {
+    background-position: -100% 0;
+  }
+}
+
 /* ───────── 헤더 ───────── */
 .site-header {
   position: sticky;
@@ -119,11 +184,39 @@ ul {
   letter-spacing: -0.02em;
 }
 
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-width: 0;
+}
+
 .nav {
   display: flex;
   gap: 20px;
   font-size: 0.95rem;
   color: var(--text-sub);
+  white-space: nowrap;
+}
+
+/* 밝은 / 어두운 화면 전환 버튼 */
+.theme-toggle {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: none;
+  color: var(--text-sub);
+  cursor: pointer;
+  transition: border-color 0.15s, color 0.15s;
+}
+.theme-toggle:hover {
+  border-color: var(--accent);
+  color: var(--accent);
 }
 
 /* ───────── 소개 ───────── */
@@ -581,6 +674,79 @@ main {
   font-variant-numeric: tabular-nums;
 }
 
+/* ───────── 경력 · 교육 타임라인 ───────── */
+.timeline {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* 왼쪽 기간, 오른쪽 내용. 내용 왼쪽에 세로 선과 점 */
+.timeline-item {
+  display: grid;
+  grid-template-columns: 160px minmax(0, 1fr);
+  gap: 24px;
+}
+
+.timeline-period {
+  margin: 0;
+  padding-top: 2px;
+  font-variant-numeric: tabular-nums;
+}
+
+.timeline-body {
+  position: relative;
+  padding: 0 0 32px 28px;
+  border-left: 2px solid var(--line);
+}
+.timeline-item:last-child .timeline-body {
+  padding-bottom: 0;
+  border-left-color: transparent;
+}
+.timeline-body::before {
+  content: '';
+  position: absolute;
+  top: 7px;
+  left: -7px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--bg);
+  border: 3px solid var(--accent);
+}
+
+.timeline-org {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+
+.timeline-role {
+  margin: 2px 0 0;
+  color: var(--text-sub);
+  font-weight: 500;
+}
+
+.timeline-details {
+  margin: 8px 0 0;
+  color: var(--text-sub);
+  font-size: 0.95rem;
+}
+.timeline-details li {
+  position: relative;
+  padding-left: 14px;
+}
+.timeline-details li::before {
+  content: '·';
+  position: absolute;
+  left: 2px;
+  color: var(--muted);
+}
+
 /* ───────── 연락처 ───────── */
 .contact-lead {
   margin: 0;
@@ -663,6 +829,9 @@ main {
   html {
     scroll-behavior: auto;
   }
+  .skeleton {
+    animation: none;
+  }
   .project,
   .repo {
     transition: none;
@@ -684,8 +853,26 @@ main {
     grid-template-columns: 1fr;
     gap: 6px;
   }
+  /* 타임라인: 기간을 내용 위로 */
+  .timeline-item {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+  .timeline-period {
+    padding: 0 0 4px 28px;
+    border-left: 2px solid var(--line);
+  }
+  .header-right {
+    gap: 10px;
+  }
+  /* 좁은 화면에서는 메뉴를 옆으로 밀어서 볼 수 있게 */
   .nav {
-    gap: 12px;
+    gap: 14px;
     font-size: 0.9rem;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .nav::-webkit-scrollbar {
+    display: none;
   }
 }

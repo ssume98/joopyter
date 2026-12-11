@@ -34,6 +34,38 @@ site:
   # 외부 이미지 주소(https://...)도 됩니다. 비워두면 이미지 없이 글만 보입니다.
   image: "/images/profile.jpg"
 
+  # 경력 · 교육 타임라인 (최근 것이 위로). type 은 경력 / 교육 / 학력 처럼 짧게.
+  experiences:
+    - period: "2026.05 ~ 2026.11"
+      organization: "신한DS 금융SW 아카데미"
+      role: "금융 SW 개발 교육 과정 수료"
+      type: "교육"
+      details:
+        - "6인 팀 프로젝트 2회 팀장 (스윗한 케이크샵, 돈워리)"
+        - "Spring Boot · React 기반 금융 + AI 서비스 개발"
+
+    - period: "2023.05 ~ 2023.12"
+      organization: "한국소프트웨어산업협회"
+      role: "Cloud 기반 ERP 개발 전문가 양성과정 수료"
+      type: "교육"
+      details:
+        - "최종 팀 프로젝트(같이갈래?) 최우수팀 수상"
+
+    - period: "2022.09 ~ 2022.12"
+      organization: "(주)인타운"
+      role: "SI 사업부 개발팀 인턴"
+      type: "경력"
+      details:
+        - "Spring · Oracle DB · Nexacro 기반 웹 개발"
+        - "코모스사 ERP · MES 개발 참여"
+
+    - period: "2017.03 ~ 2023.02"
+      organization: "동서대학교"
+      role: "인공지능응용학과 · 빅데이터학 복수전공"
+      type: "학력"
+      details:
+        - "졸업 작품: 딥러닝 기반 길고양이 탐지 시스템 (팀장)"
+
   stacks:
     - category: "Backend"
       items: [ "Java", "Spring", "Spring Boot", "Spring Security", "JPA", "MyBatis", "Python" ]
@@ -63,7 +95,7 @@ site:
         가맹점 사장님을 위한 금융 + AI 기반 결제 운영 B2B 플랫폼입니다.
         백엔드와 AI 서버를 연계한 케이스 생성 기능을 맡았습니다.
         1차 프로젝트(케이크샵)를 연동용으로 리팩토링하며 성능을 개선했습니다.
-      tech: [ "Spring Boot 4", "Spring Security", "JPA", "MariaDB", "Flyway", "React", "TypeScript", "FastAPI", "Docker", "GitHub Actions" ]
+      tech: [ "Spring Boot 4", "JPA", "MariaDB", "Flyway", "React", "TypeScript", "Docker", "GitHub Actions" ]
       url: "https://github.com/team-sweethan/DonWorry"
 
     - name: "스윗한 케이크샵"
@@ -81,7 +113,7 @@ site:
         여행 일정 공유와 동행 모집, SNS, 실시간 채팅을 제공하는 여행 커뮤니티 사이트입니다.
         전체 ERD와 DB 구조 설계, 관리자 기능을 담당했습니다.
         과정 최종 프로젝트 최우수팀으로 선정되었습니다.
-      tech: [ "Java 17", "Spring Boot 2.7", "Spring Security", "MyBatis", "Oracle Cloud DB", "JSP · Tiles", "WebSocket (STOMP)", "AWS S3" ]
+      tech: [ "Java 17", "Spring Boot 2.7", "Spring Security", "MyBatis", "Oracle Cloud DB", "JSP · Tiles", "AWS S3" ]
       url: "https://github.com/dustn5749/TANTAN"
 
   # 자격증 · 수상 (메인 맨 아래). 공개 사이트이므로 자격증 번호는 넣지 않습니다.
