@@ -1,0 +1,120 @@
+<!doctype html>
+<!--
+  링크 공유 미리보기 이미지(public/images/og-image.png)의 원본입니다.
+  문구나 사진을 바꾼 뒤 frontend 폴더에서 아래 명령으로 다시 만듭니다 (PowerShell).
+
+  & "C:\Program Files\Google\Chrome\Application\chrome.exe" --headless --hide-scrollbars --force-device-scale-factor=1 --window-size=1200,630 --virtual-time-budget=5000 --screenshot="$PWD\public\images\og-image.png" "$PWD\og\og-image.html"
+-->
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css"
+    />
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        margin: 0;
+        width: 1200px;
+        height: 630px;
+        overflow: hidden;
+      }
+      body {
+        position: relative;
+        display: flex;
+        align-items: center;
+        gap: 72px;
+        padding: 0 96px;
+        background:
+          radial-gradient(ellipse 55% 75% at 88% 25%, rgba(49, 130, 246, 0.16), transparent 70%),
+          radial-gradient(ellipse 45% 60% at 8% 95%, rgba(132, 94, 247, 0.12), transparent 70%),
+          radial-gradient(circle, rgba(139, 149, 161, 0.22) 1.5px, transparent 1.6px) 0 0 / 28px 28px,
+          #ffffff;
+        color: #191f28;
+        font-family: 'Pretendard Variable', Pretendard, 'Malgun Gothic', sans-serif;
+        word-break: keep-all;
+      }
+      /* 위쪽 얇은 색 띠 (사이트 프로젝트 카드와 같은 느낌) */
+      body::before {
+        content: '';
+        position: absolute;
+        inset: 0 0 auto;
+        height: 10px;
+        background: linear-gradient(90deg, #3182f6, #845ef7);
+      }
+      .text {
+        flex: 1;
+      }
+      .eyebrow {
+        margin: 0 0 20px;
+        color: #3182f6;
+        font-size: 30px;
+        font-weight: 700;
+      }
+      h1 {
+        margin: 0;
+        font-size: 84px;
+        line-height: 1.15;
+        font-weight: 800;
+        letter-spacing: -0.03em;
+      }
+      .name {
+        background: linear-gradient(120deg, #3182f6, #845ef7);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+      }
+      .stack {
+        margin: 28px 0 0;
+        color: #4e5968;
+        font-size: 32px;
+        font-weight: 600;
+      }
+      .domain {
+        margin: 44px 0 0;
+        color: #8b95a1;
+        font-size: 26px;
+        font-weight: 600;
+        letter-spacing: 0.01em;
+      }
+      .photo-frame {
+        position: relative;
+        flex-shrink: 0;
+      }
+      .photo-frame::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        border-radius: 32px;
+        background: linear-gradient(135deg, #3182f6, #845ef7);
+        opacity: 0.22;
+        transform: translate(20px, 20px);
+      }
+      .photo {
+        position: relative;
+        display: block;
+        width: 336px;
+        aspect-ratio: 4 / 5;
+        object-fit: cover;
+        border-radius: 32px;
+        border: 1px solid #e5e8eb;
+        box-shadow: 0 16px 40px rgba(25, 31, 40, 0.14);
+      }
+    </style>
+  </head>
+  <body>
+    <div class="text">
+      <p class="eyebrow">풀스택 개발자</p>
+      <h1>안녕하세요,<br /><span class="name">주수민</span>입니다.</h1>
+      <p class="stack">Java · Spring Boot · React</p>
+      <p class="domain">joopyter.shop</p>
+    </div>
+    <div class="photo-frame">
+      <img class="photo" src="../public/images/profile.jpg" alt="" />
+    </div>
+  </body>
+</html>
