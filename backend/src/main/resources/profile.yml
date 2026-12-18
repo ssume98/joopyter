@@ -130,10 +130,9 @@ site:
     - name: "ADsP"
       issuer: "한국데이터산업진흥원"
       date: "2026.08"
-    # TODO 정보처리기사: 12/18 합격 발표 후 추가
-    #- name: "정보처리기사"
-    #  issuer: "한국산업인력공단"
-    #  date: "2026.12"
+    - name: "정보처리기사"
+      issuer: "한국산업인력공단"
+      date: "2026.12"
 
   awards:
     - name: "Cloud 기반 ERP 개발 전문가 양성과정 최종 프로젝트 최우수팀"
