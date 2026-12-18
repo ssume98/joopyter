@@ -19,7 +19,7 @@ site:
     한국소프트웨어산업협회 Cloud 기반 ERP 개발 과정에서는
     최종 프로젝트 최우수팀에 선정되었습니다.
     신한DS 금융SW 아카데미에서는 6인 팀의 팀장으로 두 번의 프로젝트를 이끌었고,
-    FastAPI · LangGraph 기반 AI 에이전트를 Spring 서비스와 연동하는 구조도 구현했습니다.
+    결제 상태 웹훅과 AI 조사 서버 연동을 Spring Boot 로 설계 · 구현했습니다.
 
     이 사이트도 화면부터 API까지 직접 설계하고 운영하며, 배운 것을 기록합니다.
   email: "ssume98@naver.com"  # 공개 연락용 이메일 (비워두면 화면에 안 나옴)
@@ -97,8 +97,8 @@ site:
       period: "2026.10 ~ 2026.11 · 신한DS 금융SW 아카데미 · 6인 팀장"
       summary: |-
         가맹점 사장님을 위한 금융 + AI 기반 결제 운영 B2B 플랫폼입니다.
-        백엔드와 AI 서버를 연계한 케이스 생성 기능을 맡았습니다.
-        1차 프로젝트(케이크샵)를 연동용으로 리팩토링하며 성능을 개선했습니다.
+        의심 결제를 조사하는 사건 모듈을 Spring Boot API부터 React 화면까지 맡았습니다.
+        가맹점 결제창과 서명한 결제 상태 웹훅을 설계(ADR)하고 구현했습니다.
       tech: [ "Spring Boot 4", "JPA", "MariaDB", "Flyway", "React", "TypeScript", "Docker", "GitHub Actions" ]
       url: "https://github.com/team-sweethan/DonWorry"
 
@@ -107,8 +107,8 @@ site:
       period: "2026.07 ~ 2026.08 · 신한DS 금융SW 아카데미 · 6인 팀장"
       summary: |-
         온라인 케이크 쇼핑몰입니다.
-        마이페이지, 장바구니, 보안, DB 설계를 담당했습니다.
-        이후 2차 프로젝트(돈워리)와 연동하도록 리팩토링하고 화면을 개선했습니다.
+        전체 DB 설계와 회원 · 장바구니 · 보안 · 마이페이지를 Thymeleaf 화면까지 맡았습니다.
+        이후 2차 프로젝트(돈워리) 결제와 웹훅을 받는 쪽으로 리팩토링했습니다.
       tech: [ "Spring Boot 4", "Spring Security · OAuth2", "MyBatis", "MariaDB", "Flyway", "Thymeleaf", "AWS S3", "GitHub Actions" ]
       url: "https://github.com/team-sweethan/cakeshop_refactoring"
 
