@@ -33,9 +33,9 @@ site:
       type: "경력"
       details:
         - "SECO 코모스의 ERP·MES에서 부품을 조회하는 기능을 Java와 Spring으로 개발했습니다. Oracle에서 불러온 부품 정보를 Nexacro 화면에 표시했습니다."
-    - period: "2017.03 ~ 2023.02"
+    - period: "2017.02 ~ 2023.02"
       organization: "동서대학교"
-      role: "인공지능응용학과 졸업 · 빅데이터학 복수전공"
+      role: "인공지능응용학과 졸업 · 빅데이터전공(복수전공)"
       type: "학력"
       details:
         - "졸업 작품과 캡스톤 디자인에서 팀장을 맡아 길고양이 탐지 시스템과 사투리 번역 시스템을 개발했습니다."
@@ -54,7 +54,7 @@ site:
       example: "Joopyter는 EC2에 자동 배포하고 케이크샵의 프로필 이미지는 S3에 저장했습니다."
       items: [ "AWS EC2", "S3", "Docker", "Nginx", "GitHub Actions" ]
     - category: "Data · AI"
-      example: "빅데이터학을 복수전공했고 졸업 작품에서는 YOLO로 영상 속 길고양이를 탐지했습니다."
+      example: "졸업 작품에서는 YOLO로 영상 속 길고양이를 탐지했습니다."
       items: [ "Python", "Pandas", "YOLO" ]
 
   projects:
@@ -78,7 +78,7 @@ site:
       name: "Joopyter"
       period: "2026.12부터 운영 중 · 개인"
       summary: |-
-        지금 보고 계신 포트폴리오 사이트입니다. React 화면과 Spring Boot API를 만들고 EC2에 자동으로 배포하도록 설정했습니다. 첫 배포 때 백엔드가 계속 재시작돼 MySQL의 상태를 확인하는 방식을 바꿨습니다.
+        React와 Spring Boot로 이 사이트를 만들어 EC2에서 운영하고 있습니다. 첫 배포 때 백엔드가 계속 재시작돼 MySQL이 TCP 연결을 받을 수 있을 때만 서버가 시작되도록 바꿨습니다.
       tech: [ "Java 21", "Spring Boot 4", "React", "TypeScript", "Docker", "AWS EC2" ]
       url: "https://github.com/ssume98/joopyter"
 
