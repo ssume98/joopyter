@@ -20,7 +20,7 @@ site:
       role: "금융SW 개발 과정 수료"
       type: "교육"
       details:
-        - "스윗한 케이크샵과 돈워리에서 모두 팀장을 맡았습니다. 돈워리 개발 중에 결제 담당자가 취업으로 교육을 먼저 마쳐 팀원들과 업무를 다시 나눴습니다."
+        - "스윗한 케이크샵과 돈워리에서 모두 팀장을 맡았습니다. 돈워리에서는 서버 구조를 두고 팀원들의 의견을 조율했습니다. 팀은 Spring Modulith를 도입하고 각 모듈 안에서는 익숙한 레이어드 구조를 유지했습니다."
     - period: "2023.05 ~ 2023.12"
       organization: "한국소프트웨어산업협회(KOSA)"
       role: "Cloud 기반 ERP 개발 전문가 양성과정 수료"
@@ -63,7 +63,7 @@ site:
       period: "2026.10 ~ 11 · 신한DS 금융SW 아카데미 · 6인 팀장"
       summary: |-
         소상공인을 위한 모의 카드 결제·정산 서비스입니다. 이상거래 조사 API와 React 화면을 만들었습니다. 이후 결제창과 웹훅을 이어받아 가맹점에 결제 결과를 알리는 기능도 구현했습니다.
-      tech: [ "Java", "Spring Boot", "JPA", "MariaDB", "React", "TypeScript" ]
+      tech: [ "Java", "Spring Boot", "Spring Modulith", "JPA", "MariaDB", "React", "TypeScript" ]
       url: "https://github.com/team-sweethan/DonWorry"
 
     - slug: "cakeshop"

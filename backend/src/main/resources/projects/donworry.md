@@ -39,3 +39,13 @@ Spring Boot와 JPA로 사건을 등록하거나 합치고 결제별 판정과 �
 팀의 코드 리뷰 기준도 정리했습니다. GitHub Actions로 이슈와 PR, 설계 문서를 Notion에 모아 팀원들이 한곳에서 확인할 수 있게 했습니다.
 
 [결제 연동 설계 #403](https://github.com/team-sweethan/DonWorry/pull/403) · [Notion 자동 동기화 #215](https://github.com/team-sweethan/DonWorry/pull/215)
+
+## 의견 조율 · 돈워리의 서버 구조를 정한 과정
+
+첫 프로젝트인 스윗한 케이크샵에서는 레이어드 구조를 썼습니다. 돈워리를 시작할 때 한 팀원은 이미 익숙한 구조를 그대로 쓰자고 했습니다. 다른 팀원은 교육을 받는 동안 Spring Modulith를 써 보고 싶다고 했습니다.
+
+저는 팀장으로서 두 사람의 이야기를 먼저 들었습니다. 그다음 팀원들과 기존 구조에서 그대로 쓸 수 있는 부분을 짚어 보고 일정 안에 Spring Modulith를 익혀 적용할 수 있을지 얘기했습니다.
+
+논의 끝에 **Spring Modulith를 도입하기로 했습니다.** 하나의 Spring Boot 애플리케이션을 결제, 조사 등 다섯 개의 모듈로 나눴습니다. 모듈 안에서는 익숙한 레이어드 구조를 유지했습니다. 제가 맡은 조사 모듈에서도 컨트롤러, 서비스, 저장소를 나눴습니다. 조사 화면에 결제 내역이 필요할 때는 결제 모듈이 공개한 API로 조회했습니다.
+
+[Spring Modulith를 선택한 이유](https://github.com/team-sweethan/DonWorry/blob/dev/docs/modulith/02-why.md) · [모듈별 역할과 구조](https://github.com/team-sweethan/DonWorry/blob/dev/docs/modulith/03-module-structure.md)
