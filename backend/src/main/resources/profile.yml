@@ -5,7 +5,7 @@ site:
   intro: |-
     Java와 Spring Boot로 서버를 개발하고 React로 화면을 만듭니다.
 
-    신한DS 금융SW 아카데미에서 두 프로젝트 모두 팀장을 맡았습니다. 처음에는 케이크 쇼핑몰을 만들었고, 다음 프로젝트에서는 그 쇼핑몰에 돈워리 결제창을 연결했습니다.
+    인타운에서 ERP·MES 부품 조회 기능과 화면을 만들었습니다. 이후 여행 커뮤니티와 쇼핑몰, 금융 서비스를 개발했습니다. 지금 보고 계신 사이트도 직접 만들어 AWS에서 운영하고 있습니다.
   email: "ssume03@gmail.com"
   github-username: "ssume98"
   github-repos:
@@ -20,7 +20,7 @@ site:
       role: "금융SW 개발 과정 수료"
       type: "교육"
       details:
-        - "스윗한 케이크샵과 돈워리 두 프로젝트에서 팀장을 맡았습니다. 결제 담당자가 교육을 먼저 마친 뒤에는 팀원들과 업무를 다시 나누고 제가 결제창과 웹훅을 이어받았습니다."
+        - "스윗한 케이크샵과 돈워리에서 모두 팀장을 맡았습니다. 돈워리 개발 중에 결제 담당자가 취업으로 교육을 먼저 마쳐 팀원들과 업무를 다시 나눴습니다."
     - period: "2023.05 ~ 2023.12"
       organization: "한국소프트웨어산업협회(KOSA)"
       role: "Cloud 기반 ERP 개발 전문가 양성과정 수료"
@@ -48,8 +48,8 @@ site:
       example: "돈워리의 조사 화면은 React로, 케이크샵의 회원 화면은 Thymeleaf로 만들었습니다."
       items: [ "React", "TypeScript", "Thymeleaf", "JavaScript" ]
     - category: "Database"
-      example: "결제와 장바구니는 MariaDB에서 테스트했습니다. ‘같이갈래?’에서는 Oracle로 전체 DB를 설계했습니다."
-      items: [ "MariaDB", "Oracle", "Flyway" ]
+      example: "결제와 장바구니 기능은 MariaDB에서 테스트했습니다. ‘같이갈래?’의 전체 DB는 Oracle로 설계했습니다."
+      items: [ "MariaDB", "Oracle", "MySQL", "Flyway" ]
     - category: "Infra"
       example: "Joopyter는 EC2에 자동 배포하고 케이크샵의 프로필 이미지는 S3에 저장했습니다."
       items: [ "AWS EC2", "S3", "Docker", "Nginx", "GitHub Actions" ]
@@ -62,7 +62,7 @@ site:
       name: "돈워리"
       period: "2026.10 ~ 11 · 신한DS 금융SW 아카데미 · 6인 팀장"
       summary: |-
-        소상공인을 위한 모의 카드 결제·정산 서비스입니다. 이상거래를 조사하는 API와 React 화면을 만들고, 결제창과 가맹점에 결제 결과를 알리는 웹훅을 맡았습니다.
+        소상공인을 위한 모의 카드 결제·정산 서비스입니다. 이상거래 조사 API와 React 화면을 만들었습니다. 이후 결제창과 웹훅을 이어받아 가맹점에 결제 결과를 알리는 기능도 구현했습니다.
       tech: [ "Java", "Spring Boot", "JPA", "MariaDB", "React", "TypeScript" ]
       url: "https://github.com/team-sweethan/DonWorry"
 
@@ -70,7 +70,7 @@ site:
       name: "스윗한 케이크샵"
       period: "2026.07 ~ 08 개발 · 10 ~ 11 결제 연동 · 6인 팀장"
       summary: |-
-        온라인으로 주문한 케이크를 매장에서 찾아가는 쇼핑몰입니다. 회원과 장바구니, 보안, 마이페이지를 맡았고 이후 돈워리 결제창을 연동했습니다.
+        온라인으로 주문한 케이크를 매장에서 찾아가는 쇼핑몰입니다. 회원, 장바구니, 보안과 마이페이지를 맡았습니다. 두 번째 프로젝트에서는 이 쇼핑몰에 돈워리 결제창을 연결했습니다.
       tech: [ "Spring Boot", "Spring Security", "MyBatis", "Thymeleaf", "MariaDB", "S3" ]
       url: "https://github.com/team-sweethan/cakeshop_refactoring"
 
@@ -78,7 +78,7 @@ site:
       name: "Joopyter"
       period: "2026.12부터 운영 중 · 개인"
       summary: |-
-        지금 보고 계신 포트폴리오 사이트입니다. React 화면과 Spring Boot API를 직접 만들고, 코드가 바뀐 부분만 다시 빌드해 AWS EC2에 자동으로 배포합니다.
+        지금 보고 계신 포트폴리오 사이트입니다. React 화면과 Spring Boot API를 만들고 EC2에 자동으로 배포하도록 설정했습니다. 첫 배포 때 백엔드가 계속 재시작돼 MySQL의 상태를 확인하는 방식을 바꿨습니다.
       tech: [ "Java 21", "Spring Boot 4", "React", "TypeScript", "Docker", "AWS EC2" ]
       url: "https://github.com/ssume98/joopyter"
 

@@ -1,4 +1,4 @@
-import { useCallback, useEffect } from 'react'
+import { useCallback, useEffect, useMemo } from 'react'
 import { ApiError, api } from '../api/client'
 import { Paragraphs } from '../components/Paragraphs'
 import { ProjectPreview } from '../components/ProjectPreview'
@@ -7,6 +7,18 @@ import { useApi } from '../hooks/useApi'
 
 interface Props {
   slug: string
+}
+
+/** 글의 소제목에서 가운데점 앞의 짧은 이름만 바로가기에 씁니다. */
+function articleWithContents(html: string) {
+  const template = document.createElement('template')
+  template.innerHTML = html
+  const links = Array.from(template.content.querySelectorAll('h2'), (heading, index) => {
+    const label = heading.textContent.split(' · ')[0].trim()
+    heading.id = 'section-' + (index + 1)
+    return { id: heading.id, label }
+  })
+  return { html: template.innerHTML, links }
 }
 
 /** 메인의 프로젝트 목록으로 돌아가는 링크 (주소 끝 #projects 로 그 위치까지 내려감) */
@@ -28,8 +40,14 @@ export function ProjectDetailPage({ slug }: Props) {
   const state = useApi(fetcher)
   const project = state.status === 'success' ? state.data : null
 
+  const article = useMemo(() => articleWithContents(project?.contentHtml ?? ''), [project])
+
   useEffect(() => {
-    if (project) document.title = `${project.name} · 주수민 프로젝트`
+    if (!project) return
+    document.title = `${project.name} · 주수민 프로젝트`
+    // API 응답을 받은 뒤 주소에 지정된 소제목으로 이동합니다.
+    const target = document.getElementById(window.location.hash.slice(1))
+    target?.scrollIntoView()
   }, [project])
 
   if (state.status === 'loading') {
@@ -87,8 +105,15 @@ export function ProjectDetailPage({ slug }: Props) {
         </div>
       </header>
 
+      {article.links.length > 1 && (
+        <nav className="project-contents" aria-label="프로젝트 바로가기">
+          {article.links.map(({ id, label }) => (
+            <a key={id} href={'#' + id}>{label}</a>
+          ))}
+        </nav>
+      )}
       <ProjectPreview slug={detail.slug} />
-      <div className="prose" dangerouslySetInnerHTML={{ __html: detail.contentHtml }} />
+      <div className="prose" dangerouslySetInnerHTML={{ __html: article.html }} />
 
       <footer className="project-detail-foot">
         <BackLink />
