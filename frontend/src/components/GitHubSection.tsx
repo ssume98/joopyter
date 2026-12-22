@@ -7,7 +7,7 @@ const examples = [
     name: '돈워리',
     repo: 'team-sweethan/DonWorry',
     links: [
-      ['사건 목록 자동 갱신 #555', 'team-sweethan/DonWorry/pull/555'],
+      ['관리자 홈 개선 #774', 'team-sweethan/DonWorry/pull/774'],
       ['웹훅 재전송 테스트 #457', 'team-sweethan/DonWorry/pull/457'],
     ],
   },

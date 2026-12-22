@@ -5,7 +5,7 @@ site:
   intro: |-
     Java와 Spring Boot로 서버를 개발하고 React로 화면을 만듭니다.
 
-    인타운에서 ERP·MES 부품 조회 기능과 화면을 만들었습니다. 이후 여행 커뮤니티와 쇼핑몰, 금융 서비스를 개발했습니다. 지금 보고 계신 사이트도 직접 만들어 AWS에서 운영하고 있습니다.
+    결제 알림이 늦거나 같은 요청이 두 번 들어와도 주문이 제대로 처리되는지 확인합니다. 직접 만든 이 사이트는 AWS에서 운영하고 있습니다.
   email: "ssume03@gmail.com"
   github-username: "ssume98"
   github-repos:
@@ -20,7 +20,7 @@ site:
       role: "금융SW 개발 과정 수료"
       type: "교육"
       details:
-        - "스윗한 케이크샵과 돈워리에서 모두 팀장을 맡았습니다. 돈워리에서는 서버 구조를 두고 팀원들의 의견을 조율했습니다. 팀은 Spring Modulith를 도입하고 각 모듈 안에서는 익숙한 레이어드 구조를 유지했습니다."
+        - "스윗한 케이크샵과 돈워리에서 각각 6인 팀의 팀장을 맡았습니다. 돈워리에서는 서버 구조를 두고 팀원들의 의견을 조율하고 두 서비스의 결제 연동을 맡았습니다."
     - period: "2023.05 ~ 2023.12"
       organization: "한국소프트웨어산업협회(KOSA)"
       role: "Cloud 기반 ERP 개발 전문가 양성과정 수료"
@@ -43,7 +43,7 @@ site:
   stacks:
     - category: "Backend"
       example: "돈워리의 사건 조사 API에는 JPA를, 케이크샵의 회원 관리와 장바구니에는 MyBatis를 썼습니다."
-      items: [ "Java", "Spring Boot", "Spring Security", "JPA", "MyBatis" ]
+      items: [ "Java", "Spring Boot", "Spring Modulith", "Spring Security", "JPA", "MyBatis" ]
     - category: "Frontend"
       example: "돈워리의 조사 화면은 React로, 케이크샵의 회원 화면은 Thymeleaf로 만들었습니다."
       items: [ "React", "TypeScript", "Thymeleaf", "JavaScript" ]
@@ -62,7 +62,7 @@ site:
       name: "돈워리"
       period: "2026.10 ~ 11 · 신한DS 금융SW 아카데미 · 6인 팀장"
       summary: |-
-        소상공인을 위한 모의 카드 결제·정산 서비스입니다. 이상거래 조사 API와 React 화면을 만들었습니다. 이후 결제창과 웹훅을 이어받아 가맹점에 결제 결과를 알리는 기능도 구현했습니다.
+        소상공인을 위한 모의 카드 결제·정산 서비스입니다. 이상거래 조사 API와 React 화면을 만들었습니다. 결제창과 웹훅을 이어받아 개발하고 관리자 홈도 개선했습니다.
       tech: [ "Java", "Spring Boot", "Spring Modulith", "JPA", "MariaDB", "React", "TypeScript" ]
       url: "https://github.com/team-sweethan/DonWorry"
 
@@ -70,7 +70,7 @@ site:
       name: "스윗한 케이크샵"
       period: "2026.07 ~ 08 개발 · 10 ~ 11 결제 연동 · 6인 팀장"
       summary: |-
-        온라인으로 주문한 케이크를 매장에서 찾아가는 쇼핑몰입니다. 회원, 장바구니, 보안과 마이페이지를 맡았습니다. 두 번째 프로젝트에서는 이 쇼핑몰에 돈워리 결제창을 연결했습니다.
+        온라인으로 주문한 케이크를 매장에서 찾아가는 쇼핑몰입니다. 회원과 장바구니, 보안, 마이페이지를 맡았습니다. 돈워리를 연동하면서 주문이 만료된 뒤에도 카드 승인이 남아 있으면 취소를 요청하도록 했습니다.
       tech: [ "Spring Boot", "Spring Security", "MyBatis", "Thymeleaf", "MariaDB", "S3" ]
       url: "https://github.com/team-sweethan/cakeshop_refactoring"
 
