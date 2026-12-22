@@ -706,6 +706,9 @@ main {
   border-radius: 12px;
   margin: 24px 0;
 }
+/* 첫 방문에 이미지가 늦게 떠도 돈워리 목차의 이동 위치를 유지합니다. */
+.prose img[src$="/projects/cases.jpg"] { aspect-ratio: auto 720 / 450; }
+.prose img[src$="/projects/donworry-admin.png"] { aspect-ratio: auto 931 / 232; }
 .prose > :first-child {
   margin-top: 0;
 }
