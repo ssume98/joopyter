@@ -11,7 +11,7 @@ export function StackSection({ stacks }: Props) {
 
   return (
     <section id="stack" className="section">
-      <h2 className="section-title">Tech Stack</h2>
+      <h2 className="section-title">사용 기술</h2>
       <dl className="stack-list">
         {stacks.map((group) => {
           const tone = toneOfCategory(group.category)
@@ -28,6 +28,7 @@ export function StackSection({ stacks }: Props) {
                     {item}
                   </span>
                 ))}
+                {group.example && <p className="stack-example">{group.example}</p>}
               </dd>
             </div>
           )

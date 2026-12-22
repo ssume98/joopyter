@@ -1,7 +1,8 @@
 import { useCallback, useEffect } from 'react'
 import { ApiError, api } from '../api/client'
 import { Paragraphs } from '../components/Paragraphs'
-import { roleBadge } from '../components/projectRole'
+import { ProjectPreview } from '../components/ProjectPreview'
+import { periodLabel, roleBadge } from '../components/projectRole'
 import { useApi } from '../hooks/useApi'
 
 interface Props {
@@ -51,7 +52,7 @@ export function ProjectDetailPage({ slug }: Props) {
   const detail = state.data
 
   return (
-    <article className="project-detail">
+    <article className="project-detail" data-project={detail.slug}>
       <BackLink />
 
       <header className="project-detail-head">
@@ -59,7 +60,7 @@ export function ProjectDetailPage({ slug }: Props) {
           {detail.name}
           {badge && <span className={badge === '팀장' ? 'badge badge--lead' : 'badge'}>{badge}</span>}
         </h1>
-        <p className="muted">{detail.period}</p>
+        <p className="muted">{periodLabel(detail.period)}</p>
         {detail.summary && <Paragraphs className="project-summary" text={detail.summary} />}
 
         {(detail.demo || detail.url) && (
@@ -86,6 +87,7 @@ export function ProjectDetailPage({ slug }: Props) {
         </div>
       </header>
 
+      <ProjectPreview slug={detail.slug} />
       <div className="prose" dangerouslySetInnerHTML={{ __html: detail.contentHtml }} />
 
       <footer className="project-detail-foot">

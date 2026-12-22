@@ -29,11 +29,9 @@ export function ContactSection({ email, githubUrl }: Props) {
 
   return (
     <section id="contact" className="section contact">
-      <h2 className="section-title">Contact</h2>
+      <h2 className="section-title">연락처</h2>
       <p className="contact-lead">
-        채용이나 협업 제안은 언제든 환영합니다.
-        <br />
-        메일 주시면 빠르게 답장드릴게요.
+        프로젝트에 대해 궁금한 점이나 채용 제안이 있으시면 메일로 연락 주세요.
       </p>
 
       <div className="contact-actions">

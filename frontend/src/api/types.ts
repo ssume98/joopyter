@@ -2,6 +2,7 @@
 
 export interface StackGroup {
   category: string
+  example?: string | null
   items: string[]
 }
 

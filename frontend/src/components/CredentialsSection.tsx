@@ -33,7 +33,7 @@ export function CredentialsSection({ certifications = [], awards = [] }: Partial
 
   return (
     <section id="credentials" className="section">
-      <h2 className="section-title">Certifications &amp; Awards</h2>
+      <h2 className="section-title">자격증과 수상</h2>
       <div className="credentials">
         <CredentialList title="자격증" items={certifications} />
         <CredentialList title="수상" items={awards} />

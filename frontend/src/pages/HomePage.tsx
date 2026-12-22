@@ -50,10 +50,10 @@ export function HomePage() {
         {profile && (
           <>
             <Hero profile={profile} />
-            <ExperienceSection experiences={profile.experiences} />
-            <StackSection stacks={profile.stacks} />
             <ProjectsSection projects={profile.projects} stacks={profile.stacks} />
             {profile.githubUrl && <GitHubSection githubUrl={profile.githubUrl} />}
+            <ExperienceSection experiences={profile.experiences} />
+            <StackSection stacks={profile.stacks} />
             <CredentialsSection certifications={profile.certifications} awards={profile.awards} />
             <ContactSection email={profile.email} githubUrl={profile.githubUrl} />
           </>

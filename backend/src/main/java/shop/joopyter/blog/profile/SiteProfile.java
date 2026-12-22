@@ -60,7 +60,7 @@ public record SiteProfile(
         }
     }
 
-    public record StackGroup(String category, List<String> items) {
+    public record StackGroup(String category, List<String> items, String example) {
         public StackGroup {
             items = items == null ? List.of() : List.copyOf(items);
         }

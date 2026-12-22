@@ -5,3 +5,8 @@ export function roleBadge(period: string): string | null {
   if (period.includes('개인')) return '개인'
   return null
 }
+
+/** 카드에서 역할은 제목 옆에 따로 표시합니다. */
+export function periodLabel(period: string) {
+  return period.replace(/(\d+인) (팀장|팀원)$/, '$1 팀').replace(/ · 개인$/, '')
+}

@@ -11,7 +11,7 @@ export function ExperienceSection({ experiences = [] }: Partial<Props>) {
 
   return (
     <section id="experience" className="section">
-      <h2 className="section-title">Experience</h2>
+      <h2 className="section-title">경력과 교육</h2>
       <ol className="timeline">
         {experiences.map((item) => (
           <li className="timeline-item" key={`${item.period}-${item.organization}`}>

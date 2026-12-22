@@ -1,94 +1,66 @@
 import { api } from '../api/client'
-import type { GitHubRepo } from '../api/types'
 import { useApi } from '../hooks/useApi'
 
-interface Props {
-  githubUrl: string
-}
+const github = 'https://github.com/'
+const examples = [
+  {
+    name: '돈워리',
+    repo: 'team-sweethan/DonWorry',
+    links: [
+      ['사건 목록 자동 갱신 #555', 'team-sweethan/DonWorry/pull/555'],
+      ['웹훅 재전송 테스트 #457', 'team-sweethan/DonWorry/pull/457'],
+    ],
+  },
+  {
+    name: '스윗한 케이크샵',
+    repo: 'team-sweethan/cakeshop_refactoring',
+    links: [
+      ['장바구니 동시 수정 #260', 'team-sweethan/cakeshop/pull/260'],
+      ['만료 주문 승인 취소 #30', 'team-sweethan/cakeshop_refactoring/pull/30'],
+    ],
+  },
+  {
+    name: 'Joopyter',
+    repo: 'ssume98/joopyter',
+    links: [
+      ['저장소 조회 테스트', 'ssume98/joopyter/blob/main/backend/src/test/java/shop/joopyter/blog/github/GitHubServiceTest.java'],
+      ['자동 배포 기록', 'ssume98/joopyter/actions/workflows/deploy.yml'],
+    ],
+  },
+]
 
-/** 2026-12-08T00:00:00Z → 2026.12.08 (한국 시간 기준) */
-function formatDate(iso: string): string {
-  const parts = new Intl.DateTimeFormat('ko-KR', {
-    timeZone: 'Asia/Seoul',
-    year: 'numeric',
-    month: '2-digit',
-    day: '2-digit',
-  }).formatToParts(new Date(iso))
-  const get = (type: string) => parts.find((p) => p.type === type)?.value ?? ''
-  return `${get('year')}.${get('month')}.${get('day')}`
-}
+const date = new Intl.DateTimeFormat('ko-KR', {
+  timeZone: 'Asia/Seoul',
+  year: 'numeric',
+  month: '2-digit',
+  day: '2-digit',
+})
 
-/** GitHub 화면과 같은 언어 색 (자주 쓰는 것만) */
-const LANGUAGE_COLORS: Record<string, string> = {
-  Java: '#b07219',
-  TypeScript: '#3178c6',
-  JavaScript: '#f1e05a',
-  Python: '#3572a5',
-  Kotlin: '#a97bff',
-  HTML: '#e34c26',
-  CSS: '#663399',
-  'Jupyter Notebook': '#da5b0b',
-  C: '#555555',
-  'C++': '#f34b7d',
-  Shell: '#89e051',
-}
-
-function RepoCard({ repo }: { repo: GitHubRepo }) {
-  const owner = repo.fullName?.split('/')[0]
-
-  return (
-    <li className="repo">
-      {owner && <p className="repo-owner muted">{owner}</p>}
-      <a className="repo-name" href={repo.url} target="_blank" rel="noopener noreferrer">
-        {repo.name}
-      </a>
-      <p className="repo-desc">{repo.description ?? '설명 없음'}</p>
-      <p className="repo-meta muted">
-        {repo.language && (
-          <span className="repo-lang">
-            <i
-              className="repo-lang-dot"
-              style={{ background: LANGUAGE_COLORS[repo.language] ?? 'var(--muted)' }}
-              aria-hidden="true"
-            />
-            {repo.language}
-          </span>
-        )}
-        {repo.stars > 0 && <span>★ {repo.stars}</span>}
-        {repo.pushedAt && <span>{formatDate(repo.pushedAt)} 업데이트</span>}
-      </p>
-    </li>
-  )
-}
-
-/**
- * 소개 정보와 따로 불러옵니다. GitHub 응답이 느리거나 실패해도 나머지 화면은 먼저 보입니다.
- */
-export function GitHubSection({ githubUrl }: Props) {
-  const state = useApi(api.githubRepos)
+/** GitHub가 느리거나 응답하지 않아도 코드와 테스트 링크는 바로 표시합니다. */
+export function GitHubSection({ githubUrl }: { githubUrl: string }) {
+  const result = useApi(api.githubRepos)
+  const repos = result.status === 'success' ? result.data : []
 
   return (
     <section id="github" className="section">
-      <h2 className="section-title">On GitHub</h2>
-
-      {state.status === 'loading' && <p className="muted">불러오는 중…</p>}
-
-      {state.status === 'success' && state.data.length > 0 && (
-        <ul className="repo-grid">
-          {state.data.map((repo) => (
-            <RepoCard key={repo.name} repo={repo} />
-          ))}
-        </ul>
-      )}
-
-      {(state.status === 'error' || (state.status === 'success' && state.data.length === 0)) && (
-        <p className="muted">
-          지금은 GitHub 정보를 불러오지 못했어요.{' '}
-          <a href={githubUrl} target="_blank" rel="noopener noreferrer">
-            GitHub에서 보기 ↗
-          </a>
-        </p>
-      )}
+      <h2 className="section-title">코드와 테스트</h2>
+      <ul className="examples">
+        {examples.map(({ name, repo, links }) => {
+          const lastPush = repos.find((item) => item.fullName?.toLowerCase() === repo.toLowerCase())?.pushedAt
+          return (
+            <li key={repo}>
+              <div>
+                <a className="example-title" href={github + repo} target="_blank" rel="noopener noreferrer">{name} ↗</a>
+                {lastPush && <small>저장소 업데이트 <time dateTime={lastPush}>{date.format(new Date(lastPush))}</time></small>}
+              </div>
+              {links.map(([title, path]) => (
+                <a className="example-link" key={path} href={github + path} target="_blank" rel="noopener noreferrer">{title} ↗</a>
+              ))}
+            </li>
+          )
+        })}
+      </ul>
+      <a className="profile-link" href={githubUrl} target="_blank" rel="noopener noreferrer">GitHub 프로필 보기 ↗</a>
     </section>
   )
 }

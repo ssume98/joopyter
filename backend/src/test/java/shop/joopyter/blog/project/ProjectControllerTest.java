@@ -7,6 +7,7 @@ import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
 import org.springframework.test.web.servlet.MockMvc;
 
 import static org.hamcrest.Matchers.containsString;
+import static org.hamcrest.Matchers.containsInAnyOrder;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
@@ -44,8 +45,8 @@ class ProjectControllerTest {
     void 소개_API는_상세_페이지가_있는지_알려준다() throws Exception {
         mockMvc.perform(get("/api/profile"))
                 .andExpect(status().isOk())
-                .andExpect(jsonPath("$.projects[0].slug").value("joopyter"))
-                .andExpect(jsonPath("$.projects[0].hasDetail").value(true));
+                .andExpect(jsonPath("$.projects[?(@.hasDetail == true)].slug",
+                        containsInAnyOrder("donworry", "cakeshop", "joopyter", "gatchigallae")));
     }
 
 }

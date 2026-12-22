@@ -1,46 +1,43 @@
-/* ───────── 색상 (라이트 / 다크 모드) ───────── */
+/* 포트폴리오와 같은 프로젝트 색을 목록과 상세에서 함께 사용합니다. */
 :root {
-  --bg: #ffffff;
-  --text: #191f28;
-  --text-sub: #4e5968;
-  --muted: #8b95a1;
-  --line: #e5e8eb;
-  --card: #f9fafb;
-  --accent: #3182f6;
-  --accent-2: #845ef7; /* 그라데이션 보조색 (보라) */
-  --tag-bg: #f2f4f6;
-  --shadow: 0 12px 32px rgba(25, 31, 40, 0.1);
   color-scheme: light;
+  --bg: light-dark(#fff, #0e1729);
+  --card: light-dark(#f7f9fd, #151f35);
+  --text: light-dark(#0e1729, #f1f5ff);
+  --text-sub: light-dark(#334563, #ccd6e9);
+  --muted: light-dark(#53627c, #acbad3);
+  --line: light-dark(#dce3ee, #344360);
+  --accent: light-dark(#2855ed, #9bbaff);
+  --tag-bg: light-dark(#edf1ff, #213356);
+  --shadow: 0 10px 26px rgb(14 23 41 / 8%);
 }
-
-/* 어두운 화면: 직접 고른 값(data-theme)이 있으면 그것을, 없으면 기기 설정을 따릅니다 */
+:root[data-theme='dark'] { color-scheme: dark; }
 @media (prefers-color-scheme: dark) {
-  :root:not([data-theme='light']) {
-    --bg: #17171c;
-    --text: #f2f4f6;
-    --text-sub: #c3c8cf;
-    --muted: #8b95a1;
-    --line: #2c2c35;
-    --card: #1f1f26;
-    --accent: #5c9dff;
-    --accent-2: #a78bfa;
-    --tag-bg: #2c2c35;
-    --shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
-    color-scheme: dark;
-  }
+  :root:not([data-theme='light']) { color-scheme: dark; }
 }
-:root[data-theme='dark'] {
-  --bg: #17171c;
-  --text: #f2f4f6;
-  --text-sub: #c3c8cf;
-  --muted: #8b95a1;
-  --line: #2c2c35;
-  --card: #1f1f26;
-  --accent: #5c9dff;
-  --accent-2: #a78bfa;
-  --tag-bg: #2c2c35;
-  --shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
-  color-scheme: dark;
+[data-project] {
+  --tint: light-dark(#f1f5ff, #182849);
+  --edge: light-dark(#d3e0ff, #354e82);
+  --ink: light-dark(#214cc5, #abc4ff);
+}
+[data-project='cakeshop'] {
+  --tint: light-dark(#fff4f7, #311f30);
+  --edge: light-dark(#f2d5e0, #643653);
+  --ink: light-dark(#a72c5b, #ffa6c8);
+}
+[data-project='joopyter'] {
+  --tint: light-dark(#edf9f6, #0e2d30);
+  --edge: light-dark(#c4e9e1, #255554);
+  --ink: light-dark(#116859, #88e0cc);
+}
+[data-project='gatchigallae'] {
+  --tint: light-dark(#f2f8ef, #182e25);
+  --edge: light-dark(#d7e7ce, #385b3e);
+  --ink: light-dark(#376738, #a9db94);
+}
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 4px;
 }
 
 /* ───────── 기본 ───────── */
@@ -223,29 +220,11 @@ ul {
 .hero {
   position: relative;
   isolation: isolate;
-  padding: 96px 0 72px;
+  padding: 64px 16px 64px 0;
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
   align-items: center;
   gap: 56px;
-}
-
-/* 소개 배경: 화면 양끝까지 옅은 색 번짐 + 은은한 점 무늬 (글 영역 폭과 상관없이) */
-.hero::before {
-  content: '';
-  position: absolute;
-  z-index: -1;
-  top: -56px; /* 헤더 아래까지 */
-  bottom: 0;
-  left: 50%;
-  width: 100vw;
-  transform: translateX(-50%);
-  background:
-    radial-gradient(ellipse 60% 70% at 85% 30%, color-mix(in srgb, var(--accent) 14%, transparent), transparent 70%),
-    radial-gradient(ellipse 50% 60% at 10% 90%, color-mix(in srgb, var(--accent-2) 10%, transparent), transparent 70%),
-    radial-gradient(color-mix(in srgb, var(--text) 9%, transparent) 1px, transparent 1px) 0 0 / 22px 22px;
-  /* 점 무늬가 아래로 갈수록 사라지게 */
-  mask-image: linear-gradient(to bottom, #000 60%, transparent);
 }
 
 /* 소개 오른쪽 이미지 + 뒤쪽 색 블록 */
@@ -258,13 +237,12 @@ ul {
   inset: 0;
   z-index: -1;
   border-radius: 24px;
-  background: linear-gradient(135deg, var(--accent), var(--accent-2));
-  opacity: 0.22;
-  transform: translate(16px, 16px);
+  background: var(--tag-bg);
+  transform: translate(12px, 12px);
 }
 
 .hero-media {
-  width: 280px;
+  width: clamp(170px, 21vw, 230px);
   /* 증명사진 같은 세로형(4:5) 사진에 맞춤 */
   aspect-ratio: 4 / 5;
   border-radius: 24px;
@@ -297,28 +275,25 @@ ul {
   font-size: 0.8rem;
 }
 
-.eyebrow {
-  margin: 0 0 12px;
+.eyebrow, .section-title::before {
+  display: inline-block;
+  background: var(--tag-bg);
+  padding: 4px 12px;
+  border-radius: 8px;
+  font-size: .79rem;
+  font-weight: 750;
+  letter-spacing: .08em;
   color: var(--accent);
-  font-weight: 600;
 }
-
+.eyebrow { margin: 0 0 16px; }
 .hero-title {
   margin: 0;
-  font-size: clamp(2rem, 6vw, 2.75rem);
-  line-height: 1.3;
-  font-weight: 800;
-  letter-spacing: -0.03em;
+  font-size: clamp(1.8rem, 4.2vw, 2.85rem);
+  line-height: 1.27;
+  font-weight: 820;
+  letter-spacing: -.043em;
 }
-
-/* 이름만 포인트 색 */
-.hero-name {
-  background: linear-gradient(120deg, var(--accent), var(--accent-2));
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-}
-
+.hero-name, .logo { color: var(--accent); }
 .hero-intro {
   margin: 24px 0 0;
   /* 화면은 넓어도 문장은 한 줄이 너무 길지 않게 */
@@ -342,17 +317,19 @@ ul {
 }
 
 .link-button {
-  padding: 8px 16px;
+  padding: 9px 16px;
   border: 1px solid var(--line);
-  border-radius: 999px;
-  font-size: 0.95rem;
-  font-weight: 500;
-  transition: border-color 0.15s, color 0.15s;
+  border-radius: 10px;
+  font-size: .94rem;
+  font-weight: 650;
 }
-.link-button:hover {
-  border-color: var(--accent);
+.link-button:hover { border-color: var(--accent); }
+.link-button.primary, .contact-email {
+  border-color: transparent;
+  background: #2855ed;
+  color: white;
 }
-
+.link-button.primary:hover { background: #1c42c3; }
 /* ───────── 섹션 공통 ───────── */
 .section {
   padding: 48px 0;
@@ -368,7 +345,7 @@ main {
   align-items: baseline;
   gap: 10px;
   margin: 0 0 28px;
-  font-size: 1.35rem;
+  font-size: 1.55rem;
   font-weight: 700;
   letter-spacing: -0.02em;
 }
@@ -400,7 +377,7 @@ main {
   display: grid;
   /* 넓은 화면 2열, 좁으면 자동으로 1열 */
   grid-template-columns: repeat(auto-fit, minmax(420px, 1fr));
-  gap: 16px 48px;
+  gap: 25px 48px;
 }
 
 .stack-row {
@@ -410,6 +387,12 @@ main {
   gap: 12px;
 }
 
+.stack-example {
+  margin: 3px 0 0;
+  width: 100%;
+  color: var(--text-sub);
+  font-size: .92rem;
+}
 .stack-row dt {
   color: var(--muted);
   font-size: 0.9rem;
@@ -435,12 +418,12 @@ main {
 
 /* 기술 스택·프로젝트 태그: 분야별 색 (컴포넌트가 --tone 을 넣어 줌) */
 .stack-row--toned dt {
-  color: var(--tone);
+  color: color-mix(in srgb, var(--tone) 55%, var(--text));
 }
 .stack-row--toned .tag,
 .tag--toned {
   background: color-mix(in srgb, var(--tone) 12%, transparent);
-  color: color-mix(in srgb, var(--tone) 75%, var(--text));
+  color: color-mix(in srgb, var(--tone) 48%, var(--text));
 }
 
 .tags {
@@ -450,55 +433,63 @@ main {
   margin-top: 12px;
 }
 
-/* ───────── 프로젝트 ───────── */
+/* 프로젝트 */
 .project-list {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(420px, 1fr));
-  gap: 16px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
 }
-
 .project {
-  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 22px;
+  border-radius: 20px;
+  border: 1px solid var(--edge);
+  background: var(--tint);
+}
+.project-preview {
+  margin: 0 0 20px;
+  text-align: center;
+}
+.project-preview a {
+  display: block;
+  border-radius: 12px;
+  background: white;
   overflow: hidden;
-  display: flex;
-  flex-direction: column;
-  padding: 24px;
-  border: 1px solid var(--line);
-  border-radius: 16px;
-  background: var(--bg);
-  transition: border-color 0.15s, box-shadow 0.15s, transform 0.15s;
+  border: 1px solid var(--edge);
 }
-.project:hover {
-  border-color: color-mix(in srgb, var(--accent) 45%, var(--line));
-  box-shadow: 0 6px 20px color-mix(in srgb, var(--text) 8%, transparent);
-  transform: translateY(-2px);
+.project-preview a:hover { border-color: var(--ink); }
+.project-preview img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 8 / 5;
+  object-fit: contain;
 }
-
-.project-head {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
+.project-preview figcaption {
+  margin-top: 10px;
+  font-size: .88rem;
+  color: var(--muted);
 }
-
-/* 카드 위쪽 얇은 색 띠 */
-.project::before {
-  content: '';
-  position: absolute;
-  inset: 0 0 auto;
-  height: 3px;
-  background: linear-gradient(90deg, var(--accent), var(--accent-2));
-}
-
 .project-name {
   display: flex;
   align-items: center;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin: 0;
-  font-size: 1.15rem;
-  font-weight: 700;
+  gap: 10px;
+  margin: 0 0 3px;
+  font-size: 1.4rem;
+  letter-spacing: -.03em;
 }
-
+.project .muted { font-size: .85rem; }
+.project-summary { text-wrap: pretty; }
+.project .project-links { order: 1; margin-top: 18px; }
+.project .tags { margin-top: auto; padding-top: 16px; }
+.project .tag, .project-detail .tag {
+  background: var(--bg);
+  color: var(--text-sub);
+  font-size: .78rem;
+  border: 1px solid var(--line);
+}
+.project-detail .tag { background: var(--tint); border-color: var(--edge); }
+.project .tag--toned { padding: 2px 8px; border-color: color-mix(in srgb, var(--tone) 20%, var(--line)); }
 /* 역할 배지 (팀장 / 개인) */
 .badge {
   padding: 1px 8px;
@@ -508,12 +499,14 @@ main {
   font-size: 0.75rem;
   font-weight: 600;
 }
-.badge--lead {
-  border-color: transparent;
-  background: color-mix(in srgb, var(--accent) 14%, transparent);
-  color: var(--accent);
+[data-project] .badge {
+  border: none;
+  border-radius: 6px;
+  font-size: .82rem;
+  padding: 2px 10px;
+  background: var(--edge);
+  color: var(--ink);
 }
-
 .project-summary {
   margin: 12px 0 0;
   color: var(--text-sub);
@@ -532,18 +525,6 @@ main {
   margin-top: 16px;
 }
 
-.project-link {
-  padding: 5px 12px;
-  border: 1px solid var(--line);
-  border-radius: 999px;
-  font-size: 0.85rem;
-  font-weight: 600;
-  transition: border-color 0.15s, color 0.15s;
-}
-.project-link:hover {
-  border-color: var(--accent);
-}
-
 /* 배포 사이트는 눈에 띄게 */
 .project-link--demo {
   border-color: transparent;
@@ -554,70 +535,25 @@ main {
   border-color: var(--accent);
 }
 
-/* 카드 높이가 달라도 기술 태그는 항상 카드 아래쪽에 */
-.project .tags {
-  margin-top: auto;
-  padding-top: 16px;
-}
-
-/* ───────── GitHub ───────── */
-.repo-grid {
+/* 프로젝트별 코드와 테스트 */
+.examples li {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-  gap: 12px;
-}
-
-.repo {
-  padding: 16px 18px;
-  border: 1px solid var(--line);
-  border-radius: 12px;
-  background: var(--card);
-}
-
-.repo-name {
-  font-weight: 700;
-  word-break: break-all;
-}
-
-/* 저장소 주인 (팀 저장소인지 구분) */
-.repo-owner {
-  margin: 0 0 2px;
-  font-size: 0.8rem;
-}
-
-.repo-desc {
-  margin: 6px 0 10px;
-  color: var(--text-sub);
-  font-size: 0.92rem;
-}
-
-.repo-meta {
-  margin: 0;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px;
-  font-size: 0.82rem;
-}
-
-/* 언어 앞 색 점 (GitHub 와 같은 색) */
-.repo-lang {
-  display: inline-flex;
+  grid-template-columns: 1fr 1fr 1fr;
   align-items: center;
-  gap: 5px;
+  padding: 20px 0;
+  gap: 12px;
+  border-bottom: 1px solid var(--line);
 }
-.repo-lang-dot {
-  width: 9px;
-  height: 9px;
-  border-radius: 50%;
+.examples li:first-child { padding-top: 0; }
+.example-title { font-weight: 700; }
+.examples small { display: block; color: var(--muted); font-variant-numeric: tabular-nums; }
+.example-link, .profile-link {
+  color: var(--accent);
+  font-weight: 600;
+  font-size: .95rem;
 }
-
-.repo {
-  transition: border-color 0.15s, transform 0.15s;
-}
-.repo:hover {
-  border-color: color-mix(in srgb, var(--accent) 45%, var(--line));
-  transform: translateY(-2px);
-}
+.example-link:hover, .profile-link:hover { text-decoration: underline; text-underline-offset: 4px; }
+.profile-link { display: inline-block; margin-top: 18px; }
 
 /* ───────── 푸터 ───────── */
 .site-footer {
@@ -625,11 +561,10 @@ main {
   border-top: 1px solid var(--line);
 }
 
-/* ───────── 모바일 ───────── */
 /* 자격증 · 수상: 넓은 화면 2열, 좁으면 1열 */
 .credentials {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
   gap: 32px 48px;
 }
 
@@ -674,17 +609,23 @@ main {
   font-variant-numeric: tabular-nums;
 }
 
-/* 카드의 "자세히 보기" */
-.project-link--detail {
-  border-color: transparent;
-  background: var(--text);
-  color: var(--bg);
+.project-link {
+  border: 1px solid;
+  font-weight: 600;
+  font-size: .9rem;
+  background: var(--bg);
+  color: var(--ink);
+  border-color: var(--edge);
+  border-radius: 9px;
+  padding: 7px 14px;
 }
-.project-link--detail:hover {
-  border-color: transparent;
+.project-link:hover { color: var(--ink); border-color: var(--ink); }
+.project-link--detail, .project-link--detail:hover {
+  background: var(--ink);
   color: var(--bg);
-  opacity: 0.85;
+  border-color: transparent;
 }
+.project-link--detail:hover { opacity: .85; }
 
 /* ───────── 프로젝트 상세 ───────── */
 .project-detail {
@@ -702,8 +643,10 @@ main {
 
 .project-detail-head {
   margin: 24px 0 40px;
-  padding-bottom: 32px;
-  border-bottom: 1px solid var(--line);
+  padding: clamp(20px, 4vw, 32px);
+  background: var(--tint);
+  border: 1px solid var(--edge);
+  border-radius: 18px;
 }
 .project-detail-head .muted {
   margin: 6px 0 0;
@@ -735,10 +678,22 @@ main {
   font-size: 1.02rem;
   line-height: 1.85;
 }
+.project-detail .project-preview { margin-bottom: 44px; }
+.project-detail .project-preview img { aspect-ratio: auto; }
+.prose img {
+  display: block;
+  width: 100%;
+  border: 1px solid var(--edge);
+  border-radius: 12px;
+  margin: 24px 0;
+}
 .prose > :first-child {
   margin-top: 0;
 }
 .prose h2 {
+  border-left: 4px solid var(--ink);
+  padding-left: 12px;
+  line-height: 1.4;
   margin: 48px 0 16px;
   color: var(--text);
   font-size: 1.35rem;
@@ -759,7 +714,7 @@ main {
   font-weight: 700;
 }
 .prose a {
-  color: var(--accent);
+  color: var(--ink);
   text-decoration: underline;
   text-underline-offset: 3px;
 }
@@ -901,8 +856,7 @@ main {
 /* 이메일은 가장 눈에 띄는 버튼으로 */
 .contact-email {
   padding: 10px 20px;
-  border-radius: 999px;
-  background: linear-gradient(120deg, var(--accent), var(--accent-2));
+  border-radius: 10px;
   color: #fff;
   font-weight: 600;
   word-break: break-all;
@@ -933,61 +887,36 @@ main {
   border: 0;
 }
 
-/* 태블릿 이하: 2열 카드를 1열로 */
 @media (max-width: 900px) {
-  .stack-list,
-  .project-list {
-    grid-template-columns: 1fr;
-  }
-
-  /* 이미지를 글 위로 올리고 작게 */
-  .hero {
-    grid-template-columns: 1fr;
-    gap: 32px;
-  }
+  .stack-list { grid-template-columns: 1fr; }
+  .hero { gap: 28px; }
+  .project { padding: 16px; }
+}
+@media (max-width: 760px) {
+  .project-list { grid-template-columns: minmax(0, 1fr); }
+  .examples li { grid-template-columns: 1fr; gap: 8px; }
+  .hero { grid-template-columns: 1fr; padding: 42px 0; }
+  .hero-title { font-size: clamp(1.62rem, 5.5vw, 2.1rem); }
   .hero-media-frame {
-    order: -1;
-    justify-self: start;
+    position: absolute;
+    right: 10px;
+    top: 36px;
   }
-  .hero-media-frame::before {
-    border-radius: 20px;
-    transform: translate(10px, 10px);
-  }
-  .hero-media {
-    width: 140px;
-    border-radius: 20px;
-  }
+  .hero-media-frame::before { border-radius: 14px; transform: translate(6px, 6px); }
+  .hero-media { width: clamp(64px, 15vw, 96px); border-radius: 14px; }
+  .hero-title { margin-right: clamp(85px, 18vw, 120px); text-wrap: balance; }
+  .hero-intro { font-size: 1rem; }
+  .section { padding: 36px 0; }
+  .links { gap: 7px; margin-top: 20px; }
+  .link-button { padding: 9px 12px; font-size: .88rem; }
+  .nav { gap: 14px; }
 }
-
-/* 애니메이션 줄이기 설정을 켠 사용자: 움직임 없이 */
 @media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-  .skeleton {
-    animation: none;
-  }
-  .project,
-  .repo {
-    transition: none;
-  }
-  .project:hover,
-  .repo:hover {
-    transform: none;
-  }
+  html { scroll-behavior: auto; }
+  .skeleton { animation: none; }
 }
-
 @media (max-width: 560px) {
-  .hero {
-    padding: 64px 0 48px;
-  }
-  .project {
-    padding: 20px;
-  }
-  .stack-row {
-    grid-template-columns: 1fr;
-    gap: 6px;
-  }
+  .stack-row { grid-template-columns: 1fr; gap: 6px; }
   /* 타임라인: 기간을 내용 위로 */
   .timeline-item {
     grid-template-columns: 1fr;
@@ -997,17 +926,21 @@ main {
     padding: 0 0 4px 28px;
     border-left: 2px solid var(--line);
   }
-  .header-right {
-    gap: 10px;
-  }
-  /* 좁은 화면에서는 메뉴를 옆으로 밀어서 볼 수 있게 */
+  .header-inner { height: 86px; align-items: flex-start; padding-top: 10px; }
+  .header-right { display: contents; }
   .nav {
-    gap: 14px;
-    font-size: 0.9rem;
-    overflow-x: auto;
-    scrollbar-width: none;
+    position: absolute;
+    bottom: 8px;
+    left: 20px;
+    right: 20px;
+    justify-content: space-between;
+    font-size: .88rem;
+    gap: 6px;
   }
-  .nav::-webkit-scrollbar {
-    display: none;
-  }
+  html { scroll-padding-top: 96px; }
+  .credential { gap: 8px; }
+  .section-title { margin-bottom: 20px; font-size: 1.36rem; }
+  .hero-intro { margin-top: 20px; }
+  .links .link-button { font-size: clamp(.78rem, 3.5vw, .9rem); padding: 9px clamp(7px, 2.3vw, 12px); }
+  .project-detail { padding-top: 24px; }
 }

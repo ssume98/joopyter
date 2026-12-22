@@ -1,53 +1,53 @@
-# joopyter.shop
+# [Joopyter](https://joopyter.shop)
 
-Java · Spring · React 풀스택 개발자의 포트폴리오 사이트입니다.
-화면(React)과 API(Spring Boot)를 나누어 개발하고, 한 저장소에서 함께 관리합니다.
+주수민의 개인 포트폴리오 사이트입니다. 프로젝트에서 제가 맡은 일과 구현 과정, 테스트 코드를 한 곳에 모았습니다. React와 TypeScript로 화면을 만들고 Java 21과 Spring Boot 4로 API를 개발했습니다. AWS EC2에서 운영하고 있습니다.
 
-## 구조
+[돈워리](https://joopyter.shop/projects/donworry) · [스윗한 케이크샵](https://joopyter.shop/projects/cakeshop) · [Joopyter](https://joopyter.shop/projects/joopyter) · [같이갈래?](https://joopyter.shop/projects/gatchigallae)
 
-```
-joopyter/
-├── backend/    Spring Boot 4 · Java 21 · Gradle  (REST API)
-└── frontend/   React 19 · TypeScript · Vite       (화면)
-```
+## 화면과 API
 
-| API | 설명 |
-|---|---|
-| `GET /api/profile` | 소개 · 기술 스택 · 프로젝트 (`backend/src/main/resources/profile.yml`) |
-| `GET /api/github/repos` | 최근 GitHub 저장소 (GitHub REST API, 30분 캐시, 장애 시 마지막 결과 반환) |
+![Joopyter 배포 구조](frontend/public/images/projects/joopyter.svg)
 
-- 개발: Vite 개발 서버가 `/api` 요청을 Spring(8080)으로 프록시합니다.
-- 운영(예정): 같은 도메인에서 Nginx가 정적 파일과 `/api` 를 나눠 전달합니다. (CORS 불필요)
+Nginx가 React 화면을 제공하고 `/api` 요청은 Spring Boot로 전달합니다. 소개와 프로젝트는 저장소 안의 파일에서 읽습니다. MySQL은 함께 실행하지만 현재 공개 콘텐츠를 저장하는 데 쓰지는 않습니다.
+
+| 요청 | 동작 |
+| --- | --- |
+| `GET /api/profile` | [소개와 프로젝트 목록](backend/src/main/resources/profile.yml)을 읽습니다. |
+| `GET /api/projects/{slug}` | [프로젝트별 마크다운](backend/src/main/resources/projects)을 서버 시작 시 HTML로 변환해 제공합니다. 등록되지 않은 주소에는 404를 반환합니다. |
+| `GET /api/github/repos` | 지정한 공개 저장소 정보를 조회해 30분 동안 보관합니다. 지정한 목록이 없으면 최근에 작업한 개인 저장소를 조회합니다. |
+
+GitHub 응답이 늦어도 소개와 프로젝트는 먼저 표시합니다. 캐시 만료 후 조회에 실패하면 마지막 성공 결과를 반환합니다. 캐시가 비어 있어도 코드 링크는 열 수 있습니다.
+
+[저장소 조회 테스트](backend/src/test/java/shop/joopyter/blog/github/GitHubServiceTest.java) · [프로젝트 상세 테스트](backend/src/test/java/shop/joopyter/blog/project/ProjectControllerTest.java)
 
 ## 로컬 실행
 
-필요한 것: JDK 21, Node.js (LTS), Docker Desktop
-
-**1. 백엔드** — MySQL 컨테이너가 자동으로 함께 실행됩니다.
+JDK 21, Node.js 24, Docker Desktop을 준비합니다. 저장소 루트에서 두 터미널을 열어 각각 실행합니다. Windows에서는 `./gradlew` 대신 `.\gradlew.bat`을 사용합니다.
 
 ```bash
 cd backend
-./gradlew bootRun      # Windows: gradlew.bat bootRun
+./gradlew bootRun
 ```
 
-**2. 프론트엔드**
+기본 로컬 설정에서는 Spring Boot가 Docker Compose로 MySQL을 시작합니다.
 
 ```bash
 cd frontend
-npm install            # 처음 한 번
+npm ci
 npm run dev
 ```
 
-브라우저에서 http://localhost:5173 을 엽니다.
+[로컬 화면](http://localhost:5173)에서 확인합니다. 개발 중에는 Vite가 API 요청을 8080 포트로 전달합니다.
 
-## 테스트
+## 테스트와 배포
+
+저장소 루트에서 실행합니다. 백엔드 테스트는 메모리 DB인 H2를 사용합니다.
 
 ```bash
-cd backend && ./gradlew test
-cd frontend && npm run lint && npm run build
+(cd backend && ./gradlew test)
+(cd frontend && npm ci && npm run lint && npm run build)
 ```
 
-## 배포
+[GitHub Actions](.github/workflows/deploy.yml)에서 변경된 쪽을 검사하고 Docker 이미지를 만들어 GHCR에 올립니다. AWS Systems Manager로 EC2에 명령을 보내면 Docker Compose가 새 이미지를 받아 실행합니다.
 
-AWS EC2 + Docker Compose + Nginx(HTTPS), GitHub Actions 로 main 에 push 하면 자동 배포됩니다.
-자세한 설정 순서는 [deploy/README.md](deploy/README.md) 참고.
+[배포 기록](https://github.com/ssume98/joopyter/actions/workflows/deploy.yml) · [서버 설정](deploy/README.md)

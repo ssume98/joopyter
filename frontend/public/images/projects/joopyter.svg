@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 450" width="720" height="450" role="img" aria-labelledby="title">
+  <title id="title">Joopyter on AWS EC2. Nginx serves the React frontend and forwards API requests to Spring Boot. GitHub Actions deploys Docker images via AWS Systems Manager.</title>
+  <defs>
+    <marker id="end" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 10 5 0 10Z" fill="#148274"/></marker>
+  </defs>
+  <rect width="720" height="450" fill="#f4fbf9"/>
+  <g font-family="Arial, sans-serif" fill="#0e1729">
+    <text x="44" y="57" font-weight="700" font-size="30">Joopyter</text>
+    <text x="674" y="55" text-anchor="end" fill="#116859" font-size="19">joopyter.shop</text>
+    <g stroke="#b7dbd2" stroke-width="2" fill="white">
+      <rect x="44" y="88" width="280" height="84" rx="14"/>
+      <rect x="397" y="88" width="279" height="84" rx="14"/>
+      <rect x="44" y="221" width="632" height="190" rx="18" fill="#e2f4ef"/>
+      <rect x="69" y="288" width="255" height="98" rx="12"/>
+      <rect x="396" y="288" width="255" height="98" rx="12"/>
+    </g>
+    <g fill="none" stroke="#148274" stroke-width="3" marker-end="url(#end)">
+      <path d="M324 130H390"/><path d="M537 172V214"/><path d="M324 337H389"/>
+    </g>
+    <text x="69" y="261" fill="#116859" font-weight="700" font-size="21">AWS EC2  /  Docker Compose</text>
+    <g text-anchor="middle" font-size="23" font-weight="700">
+      <text x="184" y="138">GitHub Actions</text><text x="537" y="138">AWS Systems Manager</text>
+      <text x="196" y="329">Nginx</text><text x="524" y="329">Spring Boot</text>
+    </g>
+    <g text-anchor="middle" font-size="19" fill="#116859">
+      <text x="196" y="361">React · TypeScript</text><text x="524" y="361">Java 21 · REST API</text>
+    </g>
+  </g>
+</svg>

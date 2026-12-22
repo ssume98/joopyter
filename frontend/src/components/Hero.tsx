@@ -47,12 +47,13 @@ export function Hero({ profile }: Props) {
   return (
     <section className="hero">
       <div className="hero-text">
-        <p className="eyebrow">{profile.headline}</p>
+        <p className="eyebrow">ABOUT ME</p>
         <h1 className="hero-title">
-          안녕하세요, <span className="hero-name">{profile.name}</span>입니다.
+          {profile.headline}<br /><span className="hero-name">{profile.name}</span>입니다.
         </h1>
         <Paragraphs className="hero-intro" text={profile.intro} />
         <div className="links">
+          <a className="link-button primary" href="#projects">프로젝트 보기 ↓</a>
           {profile.githubUrl && (
             <a className="link-button" href={profile.githubUrl} target="_blank" rel="noopener noreferrer">
               GitHub ↗
@@ -60,7 +61,7 @@ export function Hero({ profile }: Props) {
           )}
           {profile.email && (
             <a className="link-button" href={`mailto:${profile.email}`}>
-              {profile.email}
+              이메일
             </a>
           )}
         </div>
