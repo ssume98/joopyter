@@ -18,7 +18,14 @@ function articleWithContents(html: string) {
     heading.id = 'section-' + (index + 1)
     return { id: heading.id, label }
   })
-  return { html: template.innerHTML, links }
+  // 작은 화면에서는 첫 문단을 대표 이미지보다 먼저 보여 줍니다.
+  const intro = document.createElement('div')
+  const heading = template.content.firstElementChild
+  const paragraph = heading?.nextElementSibling
+  if (heading?.tagName === 'H2' && paragraph?.tagName === 'P') {
+    intro.append(heading, paragraph)
+  }
+  return { intro: intro.innerHTML, html: template.innerHTML, links }
 }
 
 /** 메인의 프로젝트 목록으로 돌아가는 링크 (주소 끝 #projects 로 그 위치까지 내려감) */
@@ -112,7 +119,10 @@ export function ProjectDetailPage({ slug }: Props) {
           ))}
         </nav>
       )}
-      <ProjectPreview slug={detail.slug} />
+      <div className="project-intro">
+        <ProjectPreview slug={detail.slug} />
+        {article.intro && <div className="prose" dangerouslySetInnerHTML={{ __html: article.intro }} />}
+      </div>
       <div className="prose" dangerouslySetInnerHTML={{ __html: article.html }} />
 
       <footer className="project-detail-foot">

@@ -674,8 +674,13 @@ main {
   text-underline-offset: 4px;
 }
 .project-contents a:hover, .project-contents a:focus-visible { text-decoration: underline; }
+.project-intro {
+  display: flex;
+  flex-direction: column;
+}
 .project-detail .project-preview {
-  max-width: 480px;
+  width: 100%;
+  max-width: 560px;
   margin: 22px auto 30px;
 }
 .project-detail .project-preview img { aspect-ratio: 8 / 5; }
@@ -686,7 +691,8 @@ main {
   border-radius: 12px;
   margin: 24px 0;
 }
-/* 첫 방문에 이미지가 늦게 떠도 돈워리 목차의 이동 위치를 유지합니다. */
+/* 이미지가 늦게 떠도 목차에서 선택한 본문의 위치가 바뀌지 않게 합니다. */
+.prose img[src$="/projects/travel-erd.jpg"] { aspect-ratio: auto 1282 / 670; }
 .prose img[src$="/projects/cases.jpg"] { aspect-ratio: auto 720 / 450; }
 .prose img[src$="/projects/donworry-admin.png"] { aspect-ratio: auto 931 / 232; }
 .prose > :first-child {
@@ -956,5 +962,23 @@ main {
   .section-title { margin-bottom: 20px; font-size: 1.36rem; }
   .hero-intro { margin-top: 20px; }
   .links .link-button { font-size: clamp(.78rem, 3.5vw, .9rem); padding: 9px clamp(7px, 2.3vw, 12px); }
-  .project-detail { padding-top: 24px; }
+  .project-detail { padding: 14px 0 40px; }
+  .project-detail-head { margin-top: 10px; padding: 14px; }
+  .project-detail-title { font-size: 1.5rem; line-height: 1.35; gap: 8px; }
+  .project-detail-head .muted { font-size: .84rem; line-height: 1.5; }
+  .project .muted, .project-detail-head .muted { text-wrap: balance; }
+  .project-detail-head .project-summary { margin-top: 10px; line-height: 1.65; }
+  .project-detail-head .project-links { margin-top: 12px; }
+  .project-detail-head .tags { gap: 5px; margin-top: 12px; }
+  .project-detail-head .tag { padding: 2px 7px; }
+  .project-contents { gap: 0 16px; padding: 6px 0; }
+  .project-contents a { padding: 7px 0; }
+  .project-intro { margin-top: 22px; }
+  .project-intro .project-preview { order: 1; margin: 2px auto 22px; }
+  .project-preview figcaption { font-size: .83rem; line-height: 1.55; text-wrap: balance; }
+  .prose { font-size: 1rem; line-height: 1.75; }
+  .prose h2 { font-size: 1.17rem; margin: 34px 0 12px; padding-left: 10px; text-wrap: balance; }
+  .prose p { text-wrap: pretty; }
+  .prose img { margin: 16px 0; }
+  .project-detail-foot { margin-top: 36px; padding-top: 16px; }
 }

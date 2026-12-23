@@ -1,8 +1,8 @@
 const previews: Record<string, { src: string; caption: string }> = {
-  donworry: { src: 'donworry.jpg', caption: '보안 담당자가 판정과 실제 처리 결과를 비교하는 조치 내역' },
+  donworry: { src: 'donworry.jpg', caption: '판정과 결제 처리 결과를 비교하는 조치 내역' },
   cakeshop: { src: 'cakeshop.jpg', caption: '케이크샵에서 연 돈워리 모의 카드 결제창' },
   joopyter: { src: 'joopyter.svg', caption: 'React 화면과 Spring Boot API를 EC2에 배포하는 구조' },
-  gatchigallae: { src: 'gatchigallae.jpg', caption: '월별 가입자 수와 게시글 수를 보여 주는 관리자 대시보드' },
+  gatchigallae: { src: 'gatchigallae.jpg', caption: '월별 가입자 수와 게시글 수를 비교하는 대시보드' },
 }
 
 interface Props {
@@ -26,7 +26,7 @@ export function ProjectPreview({ slug, detailHref }: Props) {
       >
         <img src={src} alt={preview.caption} loading="lazy" />
       </a>
-      {!detailHref && <figcaption>{preview.caption} · 클릭하면 크게 볼 수 있습니다.</figcaption>}
+      {!detailHref && <figcaption>{preview.caption} · 이미지를 누르면 커집니다.</figcaption>}
     </figure>
   )
 }
