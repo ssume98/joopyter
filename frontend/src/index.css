@@ -870,9 +870,20 @@ main {
 .contact-actions {
   display: flex;
   flex-wrap: wrap;
-  align-items: center;
   gap: 10px;
   margin-top: 24px;
+}
+
+.contact-actions > * {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 3rem;
+  line-height: 1.4;
+}
+
+.contact-actions .link-button {
+  flex: 0 0 6.75rem;
 }
 
 /* 이메일은 가장 눈에 띄는 버튼으로 */
@@ -938,6 +949,8 @@ main {
   .skeleton { animation: none; }
 }
 @media (max-width: 560px) {
+  .contact-email { flex-basis: 100%; }
+  .contact-actions .link-button { flex: 1 1 0; }
   .stack-row { grid-template-columns: 1fr; gap: 6px; }
   /* 타임라인: 기간을 내용 위로 */
   .timeline-item {
