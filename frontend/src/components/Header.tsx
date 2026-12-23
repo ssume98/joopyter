@@ -2,7 +2,6 @@ import { useTheme } from '../hooks/useTheme'
 
 interface Props {
   showExperience: boolean
-  showGitHub: boolean
   showContact: boolean
 }
 
@@ -23,7 +22,7 @@ function MoonIcon() {
   )
 }
 
-export function Header({ showExperience, showGitHub, showContact }: Props) {
+export function Header({ showExperience, showContact }: Props) {
   const { theme, toggle } = useTheme()
   const label = theme === 'dark' ? '밝은 화면으로 바꾸기' : '어두운 화면으로 바꾸기'
 
@@ -36,7 +35,6 @@ export function Header({ showExperience, showGitHub, showContact }: Props) {
         <div className="header-right">
           <nav className="nav">
             <a href="/#projects">프로젝트</a>
-            {showGitHub && <a href="/#github">코드</a>}
             {showExperience && <a href="/#experience">경력·교육</a>}
             <a href="/#stack">기술</a>
             {showContact && <a href="/#contact">연락처</a>}

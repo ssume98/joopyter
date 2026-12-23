@@ -1,4 +1,4 @@
-// 백엔드 응답 타입. backend 의 ProfileResponse / GitHubRepoResponse 와 모양을 맞춥니다.
+// 백엔드의 소개와 프로젝트 상세 응답에 맞춘 타입입니다.
 
 export interface StackGroup {
   category: string
@@ -56,16 +56,4 @@ export interface Profile {
   projects: Project[]
   certifications: Credential[]
   awards: Credential[]
-}
-
-export interface GitHubRepo {
-  name: string
-  /** 소유자 포함 이름 (예: team-sweethan/DonWorry) */
-  fullName: string | null
-  description: string | null
-  language: string | null
-  url: string
-  stars: number
-  /** ISO-8601 (예: 2026-12-08T00:00:00Z) */
-  pushedAt: string | null
 }

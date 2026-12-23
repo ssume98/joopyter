@@ -12,8 +12,6 @@
 
 관리자 계정과 회원, 게시글, 신고를 관리하는 화면은 JavaScript와 jqGrid로 만들었습니다. 목록을 바꿀 때 필요한 데이터는 AJAX로 불러오고 대시보드에서는 월별 가입자 수와 게시글 수를 Chart.js로 그렸습니다.
 
-[관리자 기능 코드](https://github.com/dustn5749/TANTAN/blob/main/src/main/java/com/team1/project/controller/AdminController.java)
-
 ## 신고 처리 · 신고가 누적된 회원의 이용 제한
 
 신고가 5건 이상 쌓인 회원은 매일 새벽 4시에 이용을 제한하도록 Oracle 스케줄러를 설정했습니다. 이 프로젝트로 과정 최종 발표에서 최우수팀에 선정됐습니다.

@@ -18,7 +18,7 @@ export default function App() {
     <>
       {projectMatch ? (
         <>
-          <Header showExperience showGitHub showContact />
+          <Header showExperience showContact />
           <main className="container">
             <ProjectDetailPage slug={decodeURIComponent(projectMatch[1])} />
           </main>

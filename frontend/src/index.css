@@ -535,26 +535,6 @@ main {
   border-color: var(--accent);
 }
 
-/* 프로젝트별 코드와 테스트 */
-.examples li {
-  display: grid;
-  grid-template-columns: 1fr 1fr 1fr;
-  align-items: center;
-  padding: 20px 0;
-  gap: 12px;
-  border-bottom: 1px solid var(--line);
-}
-.examples li:first-child { padding-top: 0; }
-.example-title { font-weight: 700; }
-.examples small { display: block; color: var(--muted); font-variant-numeric: tabular-nums; }
-.example-link, .profile-link {
-  color: var(--accent);
-  font-weight: 600;
-  font-size: .95rem;
-}
-.example-link:hover, .profile-link:hover { text-decoration: underline; text-underline-offset: 4px; }
-.profile-link { display: inline-block; margin-top: 18px; }
-
 /* ───────── 푸터 ───────── */
 .site-footer {
   padding: 40px 0 56px;
@@ -927,7 +907,6 @@ main {
 }
 @media (max-width: 760px) {
   .project-list { grid-template-columns: minmax(0, 1fr); }
-  .examples li { grid-template-columns: 1fr; gap: 8px; }
   .hero { grid-template-columns: 1fr; padding: 42px 0; }
   .hero-title { font-size: clamp(1.62rem, 5.5vw, 2.1rem); }
   .hero-media-frame {

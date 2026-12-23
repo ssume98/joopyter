@@ -3,7 +3,6 @@ import { api } from '../api/client'
 import { ContactSection } from '../components/ContactSection'
 import { CredentialsSection } from '../components/CredentialsSection'
 import { ExperienceSection } from '../components/ExperienceSection'
-import { GitHubSection } from '../components/GitHubSection'
 import { Header } from '../components/Header'
 import { Hero } from '../components/Hero'
 import { HeroSkeleton } from '../components/HeroSkeleton'
@@ -34,7 +33,6 @@ export function HomePage() {
     <>
       <Header
         showExperience={Boolean(profile?.experiences?.length)}
-        showGitHub={Boolean(profile?.githubUrl)}
         showContact={Boolean(profile?.email)}
       />
 
@@ -51,7 +49,6 @@ export function HomePage() {
           <>
             <Hero profile={profile} />
             <ProjectsSection projects={profile.projects} stacks={profile.stacks} />
-            {profile.githubUrl && <GitHubSection githubUrl={profile.githubUrl} />}
             <ExperienceSection experiences={profile.experiences} />
             <StackSection stacks={profile.stacks} />
             <CredentialsSection certifications={profile.certifications} awards={profile.awards} />
