@@ -88,6 +88,9 @@ My가비아 → 도메인 → joopyter.shop → **DNS 관리**
    ```
 3. **https://joopyter.shop** 확인. 이후 갱신은 certbot 컨테이너가 자동으로 합니다.
 
+`https://joopyter.shop/quantpilot/api/v1/` 은 같은 서버에서 도는 QuantPilot 조회 API(`172.17.0.1:8600`)로 넘깁니다.
+조회(GET)만 되고 토큰이 필요하며, IP마다 평균 초당 2회로 제한합니다. 설정은 `frontend/nginx/https.conf`에 있습니다.
+
 ---
 
 ## 평소에는
