@@ -56,8 +56,8 @@ site:
       example: "GitHub Actions로 이 사이트를 EC2에 자동 배포합니다. 케이크샵에서는 프로필 사진을 S3에 저장했습니다."
       items: [ "AWS EC2", "S3", "Docker", "Nginx", "GitHub Actions" ]
     - category: "Data · AI"
-      example: "졸업 작품에서는 YOLO로 영상 속 길고양이를 탐지했습니다. ‘같이갈래?’의 여행 정보는 Selenium으로 수집했습니다."
-      items: [ "Python", "Pandas", "YOLO", "Selenium" ]
+      example: "졸업 작품에서는 YOLO로 영상 속 길고양이를 탐지했습니다."
+      items: [ "Python", "Pandas", "YOLO" ]
 
   projects:
     - slug: "donworry"
